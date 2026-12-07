@@ -1,0 +1,133 @@
+[
+  {
+    "split": "train",
+    "original_line": 119054,
+    "func_name": "GobblinMultiTaskAttempt.runWorkUnits",
+    "before": {
+      "docstring": "FIXME this method is provided for backwards compatibility in the LocalJobLauncher since it does\nnot access the task state store. This should be addressed as all task executions should be\nupdating the task state.",
+      "docstring_tokens": [
+        "FIXME",
+        "this",
+        "method",
+        "is",
+        "provided",
+        "for",
+        "backwards",
+        "compatibility",
+        "in",
+        "the",
+        "LocalJobLauncher",
+        "since",
+        "it",
+        "does",
+        "not",
+        "access",
+        "the",
+        "task",
+        "state",
+        "store",
+        ".",
+        "This",
+        "should",
+        "be",
+        "addressed",
+        "as",
+        "all",
+        "task",
+        "executions",
+        "should",
+        "be",
+        "updating",
+        "the",
+        "task",
+        "state",
+        "."
+      ]
+    },
+    "after": {
+      "docstring": "Runs the supplied work units as a multi-task attempt and optionally commits it according to the commit policy.\n\nThis overload is provided for backwards compatibility and does not use a task state store.",
+      "docstring_tokens": [
+        "Runs",
+        "the",
+        "supplied",
+        "work",
+        "units",
+        "as",
+        "a",
+        "multi",
+        "-",
+        "task",
+        "attempt",
+        "and",
+        "optionally",
+        "commits",
+        "it",
+        "according",
+        "to",
+        "the",
+        "commit",
+        "policy",
+        "."
+      ]
+    },
+    "tokenization_note": "Summary retokenized with an explicit regex; target model must tokenize docstring independently."
+  },
+  {
+    "split": "train",
+    "original_line": 130412,
+    "func_name": "SQLQueryAllRowsService.execQueryAllRows",
+    "before": {
+      "docstring": "todo\nRun a SQL query with given configuration\n\n@return the formatted result set by colDelimiter and rowDelimiter\n@throws ClassNotFoundException\n@throws java.sql.SQLException",
+      "docstring_tokens": [
+        "todo",
+        "Run",
+        "a",
+        "SQL",
+        "query",
+        "with",
+        "given",
+        "configuration"
+      ]
+    },
+    "after": {
+      "docstring": "Run a SQL query with given configuration\n\n@return the formatted result set by colDelimiter and rowDelimiter\n@throws ClassNotFoundException\n@throws java.sql.SQLException",
+      "docstring_tokens": [
+        "Run",
+        "a",
+        "SQL",
+        "query",
+        "with",
+        "given",
+        "configuration"
+      ]
+    },
+    "tokenization_note": "Summary retokenized with an explicit regex; target model must tokenize docstring independently."
+  },
+  {
+    "split": "test",
+    "original_line": 649,
+    "func_name": "MemberUtils.setAccessibleWorkaround",
+    "before": {
+      "docstring": "XXX Default access superclass workaround.\n\n<p>When a {@code public} class has a default access superclass with {@code public} members,\nthese members are accessible. Calling them from compiled code works fine. Unfortunately, on\nsome JVMs, using reflection to invoke these members seems to (wrongly) prevent access even when\nthe modifier is {@code public}. Calling {@code setAccessible(true)} solves the problem but will\nonly work from sufficiently privileged code. Better workarounds would be gratefully accepted.\n\n@param o the AccessibleObject to set as accessible\n@return a boolean indicating whether the accessibility of the object was set to true.",
+      "docstring_tokens": [
+        "XXX",
+        "Default",
+        "access",
+        "superclass",
+        "workaround",
+        "."
+      ]
+    },
+    "after": {
+      "docstring": "Default access superclass workaround.\n\n<p>When a {@code public} class has a default access superclass with {@code public} members,\nthese members are accessible. Calling them from compiled code works fine. Unfortunately, on\nsome JVMs, using reflection to invoke these members seems to (wrongly) prevent access even when\nthe modifier is {@code public}. Calling {@code setAccessible(true)} solves the problem but will\nonly work from sufficiently privileged code. Better workarounds would be gratefully accepted.\n\n@param o the AccessibleObject to set as accessible\n@return a boolean indicating whether the accessibility of the object was set to true.",
+      "docstring_tokens": [
+        "Default",
+        "access",
+        "superclass",
+        "workaround",
+        "."
+      ]
+    },
+    "tokenization_note": "Summary retokenized with an explicit regex; target model must tokenize docstring independently."
+  }
+]

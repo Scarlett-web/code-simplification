@@ -1,0 +1,66 @@
+{
+  "status": "confirmed_exclusions_applied_pending_566_ids",
+  "description": "已保存可准确定位的清洗结果；尚未排除缺少定位清单的566条。",
+  "format": "UTF-8 JSONL; one original-schema sample per line",
+  "source_backup": "D:\\VSCodePrograms\\code_simplify\\CodeSearchNet\\java_before_cleaning",
+  "line_number_convention": "original_line从1开始，对应source_backup内原始文件；review_idx从0开始，对应java_review_6284.json。",
+  "splits": {
+    "train": {
+      "original_records": 164923,
+      "excluded_records": 202,
+      "repaired_records": 2,
+      "output_records": 164721,
+      "file": "train.jsonl",
+      "bytes": 477272782,
+      "sha256": "54bde14cda0f2f19700e530cde17c665937ada66edd86fc96633409213dac4cf"
+    },
+    "valid": {
+      "original_records": 5183,
+      "excluded_records": 9,
+      "repaired_records": 0,
+      "output_records": 5174,
+      "file": "valid.jsonl",
+      "bytes": 14149206,
+      "sha256": "edff8f5cd48ce86e0d6c286539c50b43661c4ebd00f3621a6dc1e6ff7be42c8f"
+    },
+    "test": {
+      "original_records": 10955,
+      "excluded_records": 14,
+      "repaired_records": 1,
+      "output_records": 10941,
+      "file": "test.jsonl",
+      "bytes": 30753639,
+      "sha256": "23451a114614a7f3debd3f44077a5b3f3697a638e21c4b60dbc72295fea4263a"
+    }
+  },
+  "original_total": 181061,
+  "excluded_total": 225,
+  "excluded_by_stage": {
+    "previous_122": 122,
+    "review_103": 103
+  },
+  "repaired_total": 3,
+  "output_total": 180836,
+  "pending": {
+    "count": 566,
+    "excluded": false,
+    "reason": "用户提供的审查文件仅包含103条不匹配明细，没有566条无法判断记录的idx或行号。"
+  },
+  "expected_total_if_pending_566_excluded": 180270,
+  "files": {
+    "train": "train.jsonl",
+    "valid": "valid.jsonl",
+    "test": "test.jsonl",
+    "excluded_full_records": "excluded_records.json",
+    "excluded_full_records_jsonl": "excluded_records.jsonl",
+    "repairs": "repairs.json",
+    "review_103_metadata": "excluded_103.json"
+  },
+  "validation": {
+    "all_original_records_accounted_for": true,
+    "excluded_keys_unique": true,
+    "retained_records_equal_original_except_logged_repairs": true,
+    "repair_count_verified": true,
+    "json_parse_verified": true
+  }
+}
