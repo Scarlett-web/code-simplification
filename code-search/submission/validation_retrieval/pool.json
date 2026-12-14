@@ -1,0 +1,707 @@
+{
+  "source": "/root/autodl-tmp/code-search-clean-v1/data/valid.txt",
+  "size": 100,
+  "seed": 42,
+  "records": [
+    {
+      "id": "valid_24011",
+      "line": 24011,
+      "url": "https://github.com/lennartj/nazgul_tools/blob/27425742629a49f7e0834127002083ff1e180564/plugin/checkstyle/src/main/java/se/jguru/nazgul/tools/plugin/checkstyle/exec/DefaultCheckstyleExecutor.java#L431-L435",
+      "query": "Get the effective Checkstyle version at runtime .",
+      "code": "private String getCheckstyleVersion ( ) { Package checkstyleApiPackage = Configuration . class . getPackage ( ) ; return ( checkstyleApiPackage == null ) ? null : checkstyleApiPackage . getImplementationVersion ( ) ; }"
+    },
+    {
+      "id": "valid_3698",
+      "line": 3698,
+      "url": "https://github.com/mongodb/mongo-java-driver/blob/a92d47e2e9f2fca55d09229a0a2e2cdc714db085/bson/src/main/org/bson/BsonDocument.java#L61-L63",
+      "query": "Parses a string in MongoDB Extended JSON format to a BsonDocument",
+      "code": "public static BsonDocument parse ( final String json ) { return new BsonDocumentCodec ( ) . decode ( new JsonReader ( json ) , DecoderContext . builder ( ) . build ( ) ) ; }"
+    },
+    {
+      "id": "valid_783",
+      "line": 783,
+      "url": "https://github.com/reactor/reactor-core/blob/df2eba4ab7d2393e1a942ce972c3307fbbd47ff9/reactor-core/src/main/java/reactor/core/Exceptions.java#L445-L458",
+      "query": "Safely suppress a Throwable on a RuntimeException . The returned RuntimeException bearing the suppressed exception is most often the same as the original exception unless : original and tentatively suppressed exceptions are one and the same : do nothing but return the original . original is one of the singleton RejectedExecutionException created by Reactor : make a copy the RejectedExecutionException add the suppressed exception to it and return that copy .",
+      "code": "public static final RuntimeException addSuppressed ( RuntimeException original , Throwable suppressed ) { if ( original == suppressed ) { return original ; } if ( original == REJECTED_EXECUTION || original == NOT_TIME_CAPABLE_REJECTED_EXECUTION ) { RejectedExecutionException ree = new RejectedExecutionException ( original . getMessage ( ) ) ; ree . addSuppressed ( suppressed ) ; return ree ; } else { original . addSuppressed ( suppressed ) ; return original ; } }"
+    },
+    {
+      "id": "valid_28171",
+      "line": 28171,
+      "url": "https://github.com/liquibase/liquibase/blob/86a3b30fa6821ac981056f252f918557f5ebcc60/liquibase-core/src/main/java/liquibase/util/StringUtil.java#L165-L167",
+      "query": "Searches through a String which contains SQL code and strips out any comments that are between \\ / ** \\ / or anything that matches SP -- SP<text > \\ n ( to support the ANSI standard commenting of -- at the end of a line ) .",
+      "code": "public static String stripComments ( String multiLineSQL ) { return SqlParser . parse ( multiLineSQL , true , false ) . toString ( ) . trim ( ) ; }"
+    },
+    {
+      "id": "valid_9624",
+      "line": 9624,
+      "url": "https://github.com/mongodb/mongo-java-driver/blob/a92d47e2e9f2fca55d09229a0a2e2cdc714db085/bson/src/main/org/bson/types/Decimal128.java#L317-L335",
+      "query": "May have leading zeros . Strip them before considering making this method public",
+      "code": "private byte [ ] getBytes ( ) { byte [ ] bytes = new byte [ 15 ] ; long mask = 0x00000000000000ff ; for ( int i = 14 ; i >= 7 ; i -- ) { bytes [ i ] = ( byte ) ( ( low & mask ) >>> ( ( 14 - i ) << 3 ) ) ; mask = mask << 8 ; } mask = 0x00000000000000ff ; for ( int i = 6 ; i >= 1 ; i -- ) { bytes [ i ] = ( byte ) ( ( high & mask ) >>> ( ( 6 - i ) << 3 ) ) ; mask = mask << 8 ; } mask = 0x0001000000000000  L ; bytes [ 0 ] = ( byte ) ( ( high & mask ) >>> 48 ) ; return bytes ; }"
+    },
+    {
+      "id": "valid_8470",
+      "line": 8470,
+      "url": "https://github.com/phax/ph-schematron/blob/7475956eed408fb42face4b84684f8d751db0e43/ph-schematron/src/main/java/com/helger/schematron/pure/bound/PSBoundSchemaCacheKey.java#L153-L160",
+      "query": "Read the specified schema from the passed resource .",
+      "code": "@ Nonnull @ OverrideOnDemand public PSSchema readSchema ( @ Nonnull final IReadableResource aResource , @ Nullable final IPSErrorHandler aErrorHandler , @ Nullable final EntityResolver aEntityResolver ) throws SchematronException { return new PSReader ( aResource , aErrorHandler , aEntityResolver ) . readSchema ( ) ; }"
+    },
+    {
+      "id": "valid_7624",
+      "line": 7624,
+      "url": "https://github.com/opentracing-contrib/java-jdbc/blob/15f243d919418518925ef817f1bbb0ff1faf8584/src/main/java/io/opentracing/contrib/jdbc/parser/AbstractURLParser.java#L47-L50",
+      "query": "Fetch database name from connection url .",
+      "code": "protected String fetchDatabaseNameFromURL ( String url ) { URLLocation hostsLocation = fetchDatabaseNameIndexRange ( url ) ; return url . substring ( hostsLocation . startIndex ( ) , hostsLocation . endIndex ( ) ) ; }"
+    },
+    {
+      "id": "valid_4636",
+      "line": 4636,
+      "url": "https://github.com/tomasbjerre/violations-lib/blob/981948b27bdee0e3a2e4b63fd1bfe75b81f22d2c/src/main/java/se/bjurr/violations/lib/util/ViolationParserUtils.java#L164-L178",
+      "query": "Match one regexp at a time . Remove the matched part from the string trim and match next regexp on that string ...",
+      "code": "public static List < String > getParts ( String string , final String ... regexpList ) { final List < String > parts = new ArrayList <> ( ) ; for ( final String regexp : regexpList ) { final Pattern pattern = Pattern . compile ( regexp ) ; final Matcher matcher = pattern . matcher ( string ) ; final boolean found = matcher . find ( ) ; if ( ! found ) { return new ArrayList <> ( ) ; } final String part = matcher . group ( 1 ) . trim ( ) ; parts . add ( part ) ; string = string . replaceFirst ( quote ( matcher . group ( ) ) , \"\" ) . trim ( ) ; } return parts ; }"
+    },
+    {
+      "id": "valid_27948",
+      "line": 27948,
+      "url": "https://github.com/google/guava/blob/7155d12b70a2406fa84d94d4b8b3bc108e89abfd/android/guava/src/com/google/common/collect/ImmutableTable.java#L46-L49",
+      "query": "Returns an empty immutable table .",
+      "code": "@ SuppressWarnings ( \"unchecked\" ) public static < R , C , V > ImmutableTable < R , C , V > of ( ) { return ( ImmutableTable < R , C , V > ) SparseImmutableTable . EMPTY ; }"
+    },
+    {
+      "id": "valid_3382",
+      "line": 3382,
+      "url": "https://github.com/robolectric/robolectric/blob/4fa79a2c72f8abbf742ab920419653c207b41d62/shadows/framework/src/main/java/org/robolectric/shadows/ShadowActivity.java#L439-L444",
+      "query": "For internal use only . Not for public use .",
+      "code": "public void callOnActivityResult ( int requestCode , int resultCode , Intent resultData ) { final ActivityInvoker invoker = new ActivityInvoker ( ) ; invoker . call ( \"onActivityResult\" , Integer . TYPE , Integer . TYPE , Intent . class ) . with ( requestCode , resultCode , resultData ) ; }"
+    },
+    {
+      "id": "valid_25436",
+      "line": 25436,
+      "url": "https://github.com/tracee/contextlogger/blob/ca7f0aee79a0993ab387a403561f760a7dc072e8/utility/src/main/java/io/tracee/contextlogger/utility/GetterUtilities.java#L122-L132",
+      "query": "Capitalizes first char of an input string .",
+      "code": "static String capitalizeFirstCharOfString ( final String input ) { if ( input == null || input . length ( ) == 0 ) { return \"\" ; } else if ( input . length ( ) == 1 ) { return input . toUpperCase ( ) ; } else { return input . substring ( 0 , 1 ) . toUpperCase ( ) + input . substring ( 1 ) ; } }"
+    },
+    {
+      "id": "valid_28138",
+      "line": 28138,
+      "url": "https://github.com/alexruiz/fest-assert-2.x/blob/bff5925af00fc732ba3a0e85f6774acba77ec7c8/src/main/java/org/fest/assertions/internal/CharArrays.java#L247-L259",
+      "query": "Verifies that the actual is sorted into ascending order according to the natural ordering of its elements . Empty arrays are considered sorted .",
+      "code": "public void assertIsSorted ( Description description , char [ ] actual ) { if ( actual == null ) { throw failures . failure ( \"The actual is null\" ) ; } if ( actual . length == 0 ) { return ; } for ( int i = 0 ; i < actual . length - 1 ; i ++ ) { if ( actual [ i ] > actual [ i + 1 ] ) { throw failures . failure ( description , shouldBeSorted ( i , actual ) ) ; } } }"
+    },
+    {
+      "id": "valid_20160",
+      "line": 20160,
+      "url": "https://github.com/robolectric/robolectric/blob/4fa79a2c72f8abbf742ab920419653c207b41d62/shadows/framework/src/main/java/org/robolectric/shadows/ShadowSubscriptionManager.java#L160-L171",
+      "query": "Returns subscription that were set via {",
+      "code": "@ Implementation ( minSdk = LOLLIPOP_MR1 ) protected SubscriptionInfo getActiveSubscriptionInfo ( int subId ) { if ( subscriptionList == null ) { return null ; } for ( SubscriptionInfo info : subscriptionList ) { if ( info . getSubscriptionId ( ) == subId ) { return info ; } } return null ; }"
+    },
+    {
+      "id": "valid_2866",
+      "line": 2866,
+      "url": "https://github.com/jadler-mocking/jadler/blob/973006503619b77b204b0eaf73ea940823445813/jadler-core/src/main/java/net/jadler/stubbing/StubbingFactory.java#L23-L27",
+      "query": "Creates new stubbing instance .",
+      "code": "public Stubbing createStubbing ( final Charset defaultEncoding , final int defaultStatus , final MultiMap defaultHeaders ) { return new Stubbing ( defaultEncoding , defaultStatus , defaultHeaders ) ; }"
+    },
+    {
+      "id": "valid_21969",
+      "line": 21969,
+      "url": "https://github.com/project-ncl/pnc/blob/85743ca59d14cdf750d6daa8bd0a0a8be390a796/datastore/src/main/java/org/jboss/pnc/datastore/DefaultDatastore.java#L305-L309",
+      "query": "Save a build config set record to the db . This requires a new transaction to ensure that the record is immediately committed to the database so that it s available to use by the foreign keys set in the individual build records .",
+      "code": "@ Override @ TransactionAttribute ( TransactionAttributeType . REQUIRES_NEW ) public BuildConfigSetRecord saveBuildConfigSetRecord ( BuildConfigSetRecord buildConfigSetRecord ) { return buildConfigSetRecordRepository . save ( buildConfigSetRecord ) ; }"
+    },
+    {
+      "id": "valid_15197",
+      "line": 15197,
+      "url": "https://github.com/nutzam/nutz/blob/a38694d5cbda2692e7931ab093c168487a6a4bfe/src/org/nutz/lang/Times.java#L1138-L1147",
+      "query": "比较2个字符串格式时间yyyy - MM - dd hh : mm : ss大小 2017 - 2 - 8 17 : 14 : 14",
+      "code": "public static boolean sDTcompare ( String t1 , String t2 ) { // 将字符串形式的时间转化为Date类型的时间  Date d1 = parseq ( DF_DATE_TIME , t1 ) ; Date d2 = parseq ( DF_DATE_TIME , t2 ) ; // Date类的一个方法，如果a早于b返回true，否则返回false  if ( d1 . before ( d2 ) ) return true ; else return false ; }"
+    },
+    {
+      "id": "valid_987",
+      "line": 987,
+      "url": "https://github.com/linkedin/linkedin-utils/blob/ca097410b537fb09847c42037593c0f474c0571f/org.linkedin.util-core/src/main/java/org/linkedin/util/io/PathUtils.java#L35-L51",
+      "query": "Adds 2 paths taking into consideration the /",
+      "code": "public static String addPaths ( String path1 , String path2 ) { if ( path1 . endsWith ( \"/\" ) ) { if ( path2 . startsWith ( \"/\" ) ) return path1 . substring ( 0 , path1 . length ( ) - 1 ) + path2 ; else return path1 + path2 ; } else { if ( path2 . startsWith ( \"/\" ) ) return path1 + path2 ; else return path1 + \"/\" + path2 ; } }"
+    },
+    {
+      "id": "valid_915",
+      "line": 915,
+      "url": "https://github.com/lemire/javaewah/blob/ff04f8eb03eb1193842cf8009d0e94c5d2e3e70e/src/main/java/com/googlecode/javaewah/BufferedRunningLengthWord.java#L42-L51",
+      "query": "Discard first words .",
+      "code": "public void discardFirstWords ( long x ) { if ( this . runningLength >= x ) { this . runningLength -= x ; return ; } x -= this . runningLength ; this . runningLength = 0 ; this . literalWordOffset += x ; this . numberOfLiteralWords -= x ; }"
+    },
+    {
+      "id": "valid_3098",
+      "line": 3098,
+      "url": "https://github.com/robolectric/robolectric/blob/4fa79a2c72f8abbf742ab920419653c207b41d62/shadows/framework/src/main/java/org/robolectric/shadows/ShadowGeocoder.java#L32-L42",
+      "query": "Returns an empty list by default or the last value set by #setFromLocation ( List )",
+      "code": "@ Implementation protected List < Address > getFromLocation ( double latitude , double longitude , int maxResults ) throws IOException { Preconditions . checkArgument ( - 90 <= latitude && latitude <= 90 , \"Latitude must be between -90 and 90, got %s\" , latitude ) ; Preconditions . checkArgument ( - 180 <= longitude && longitude <= 180 , \"Longitude must be between -180 and 180, got %s\" , longitude ) ; return fromLocation . subList ( 0 , Math . min ( maxResults , fromLocation . size ( ) ) ) ; }"
+    },
+    {
+      "id": "valid_7484",
+      "line": 7484,
+      "url": "https://github.com/Hack23/cia/blob/223312ca0eec74888a57a060de5b164f95a7785f/service.external.common/src/main/java/com/hack23/cia/service/external/common/impl/XmlAgentImpl.java#L68-L78",
+      "query": "Read with string buffer .",
+      "code": "private static String readWithStringBuffer ( final Reader fr ) throws IOException { final BufferedReader br = new BufferedReader ( fr ) ; String line ; final StringBuilder result = new StringBuilder ( ) ; while ( ( line = br . readLine ( ) ) != null ) { result . append ( line ) ; } return result . toString ( ) ; }"
+    },
+    {
+      "id": "valid_7983",
+      "line": 7983,
+      "url": "https://github.com/Commonjava/indy/blob/38bf28dfce3bc25745ed239a5cd74efc56cf5c01/subsys/http/src/main/java/org/commonjava/indy/subsys/http/IndyHttpProvider.java#L91-L101",
+      "query": "Create http request context and apply site config .",
+      "code": "public HttpClientContext createContext ( final String siteId ) throws IndyHttpException { try { return httpFactory . createContext ( siteConfigLookup . lookup ( siteId ) ) ; } catch ( JHttpCException e ) { throw new IndyHttpException ( \"Failed to create http client context: %s\" , e , e . getMessage ( ) ) ; } }"
+    },
+    {
+      "id": "valid_18568",
+      "line": 18568,
+      "url": "https://github.com/Hack23/cia/blob/223312ca0eec74888a57a060de5b164f95a7785f/service.component.agent.impl/src/main/java/com/hack23/cia/service/component/agent/impl/command/DataAgentApiImpl.java#L74-L90",
+      "query": "Send message .",
+      "code": "private void sendMessage ( final DataAgentWorkOrder workOrder ) { switch ( workOrder . getTarget ( ) ) { case MODEL_EXTERNAL_RIKSDAGEN : for ( final RiksdagenDataSources datasource : RiksdagenDataSources . values ( ) ) { jmsSender . send ( riksdagenApiDestination , datasource ) ; } break ; case MODEL_EXTERNAL_WORLDBANK : for ( final WorldBankDataSources datasource : WorldBankDataSources . values ( ) ) { jmsSender . send ( worldBankApiDestination , datasource ) ; } break ; default : break ; } }"
+    },
+    {
+      "id": "valid_22464",
+      "line": 22464,
+      "url": "https://github.com/codingapi/tx-lcn/blob/1f95ecd4b845d91c7a5920a1fbfd8f682d6f40a6/txlcn-tc/src/main/java/com/codingapi/txlcn/tc/corelog/txc/TxcLogHelper.java#L82-L97",
+      "query": "获取某个事务下具体UNIT的TXC撤销日志",
+      "code": "public List < UndoLogDO > getUndoLogByGroupAndUnitId ( String groupId , String unitId ) throws SQLException { String sql = \"SELECT * FROM TXC_UNDO_LOG WHERE GROUP_ID = ? and UNIT_ID = ?\" ; return h2DbHelper . queryRunner ( ) . query ( sql , rs -> { List < UndoLogDO > undoLogDOList = new ArrayList <> ( ) ; while ( rs . next ( ) ) { UndoLogDO undoLogDO = new UndoLogDO ( ) ; undoLogDO . setSqlType ( rs . getInt ( \"SQL_TYPE\" ) ) ; undoLogDO . setRollbackInfo ( rs . getBytes ( \"ROLLBACK_INFO\" ) ) ; undoLogDO . setUnitId ( rs . getString ( \"UNIT_ID\" ) ) ; undoLogDO . setGroupId ( \"GROUP_ID\" ) ; undoLogDO . setCreateTime ( rs . getString ( \"CREATE_TIME\" ) ) ; undoLogDOList . add ( undoLogDO ) ; } return undoLogDOList ; } , groupId , unitId ) ; }"
+    },
+    {
+      "id": "valid_820",
+      "line": 820,
+      "url": "https://github.com/epam/JDI/blob/abc01be4b1c07bf545bbea1eee51c98051b05357/Java/JDI/jdi-mock-rest/src/main/java/com/epam/mock/service/ConfigurationHandlerService.java#L89-L99",
+      "query": "Edit representation for method specified in sent parameter after controller calls for it .",
+      "code": "public boolean editMap ( ConfigurationHandler configurationHandler ) { String method = configurationHandler . getMethod ( ) . toUpperCase ( ) ; if ( configurationHandlerMap . containsKey ( Method . valueOf ( method ) ) ) { configurationHandlerMap . put ( Method . valueOf ( method ) , configurationHandler ) ; return true ; } return false ; }"
+    },
+    {
+      "id": "valid_20794",
+      "line": 20794,
+      "url": "https://github.com/google/guava/blob/7155d12b70a2406fa84d94d4b8b3bc108e89abfd/android/guava/src/com/google/common/reflect/TypeResolver.java#L89-L92",
+      "query": "Returns a resolver that resolves types invariantly .",
+      "code": "static TypeResolver invariantly ( Type contextType ) { Type invariantContext = WildcardCapturer . INSTANCE . capture ( contextType ) ; return new TypeResolver ( ) . where ( TypeMappingIntrospector . getTypeMappings ( invariantContext ) ) ; }"
+    },
+    {
+      "id": "valid_6728",
+      "line": 6728,
+      "url": "https://github.com/airlift/airlift/blob/eb6949a63c998e914f498a7147cefc9dca923d51/concurrent/src/main/java/io/airlift/concurrent/MoreFutures.java#L98-L102",
+      "query": "Returns a future that can not be completed or canceled .",
+      "code": "@ Deprecated public static < V > CompletableFuture < V > unmodifiableFuture ( CompletableFuture < V > future ) { return unmodifiableFuture ( future , false ) ; }"
+    },
+    {
+      "id": "valid_27074",
+      "line": 27074,
+      "url": "https://github.com/Azure/azure-storage-android/blob/2c643c37c6b8c9081058add284c601a2393afc93/microsoft-azure-storage/src/com/microsoft/azure/storage/table/CloudTableClient.java#L165-L168",
+      "query": "Lists the table names in the storage account that match the specified prefix . This method invokes the Query Tables REST API to list the table names that match the prefix using the Table service endpoint and storage account credentials of this instance .",
+      "code": "@ DoesServiceRequest public Iterable < String > listTables ( final String prefix ) { return this . listTables ( prefix , null /* options */ , null /* opContext */ ) ; }"
+    },
+    {
+      "id": "valid_24446",
+      "line": 24446,
+      "url": "https://github.com/lennartj/nazgul_tools/blob/27425742629a49f7e0834127002083ff1e180564/visualization/visualization-api/src/main/java/se/jguru/nazgul/tools/visualization/api/dot/RightSideEdgeRenderer.java#L58-L75",
+      "query": "Renders this RightSideEdge according to the structure : edgeop ( node_id | subgraph ) [ edgeRHS ]",
+      "code": "@ Override protected String doRender ( final RenderConfiguration config , final RightSideEdge entity ) { final String prefix = RightSideEdge . getEdgeSeparator ( config . isDirectedGraph ( ) ) + \" \" + ( entity . getNodeID ( ) != null ? nodeIdRenderer . doRender ( config , entity . getNodeID ( ) ) : entity . getSubgraph ( ) . getId ( ) ) ; // Recurse if this RightSideEdge has a RightSideEdge in turn. String renderedRightSideOfThisEdge = \"\" ; if ( entity . getRightSideEdge ( ) != null ) { renderedRightSideOfThisEdge = \" \" + doRender ( config , entity . getRightSideEdge ( ) ) ; } // All Done. return prefix + renderedRightSideOfThisEdge ; }"
+    },
+    {
+      "id": "valid_26446",
+      "line": 26446,
+      "url": "https://github.com/sachin-handiekar/jInstagram/blob/82834b0ea2629913c8f2c4a76f949505c92093b9/src/main/java/org/jinstagram/http/URLUtils.java#L168-L176",
+      "query": "Decodes a application / x - www - form - urlencoded string",
+      "code": "public static String formURLDecode ( String string ) { Preconditions . checkNotNull ( string , \"Cannot decode null string\" ) ; try { return URLDecoder . decode ( string , UTF_8 ) ; } catch ( UnsupportedEncodingException uee ) { throw new IllegalStateException ( ERROR_MSG , uee ) ; } }"
+    },
+    {
+      "id": "valid_20138",
+      "line": 20138,
+      "url": "https://github.com/jfree/jfreesvg/blob/2e6cd5f8dde71e37704e4d786e3b64235326adaf/src/main/java/org/jfree/graphics2d/svg/SVGGraphics2D.java#L536-L543",
+      "query": "Sets the value of the shape - rendering property that will be written to the SVG element . Permitted values are auto crispEdges geometricPrecision inherit and optimizeSpeed .",
+      "code": "public void setShapeRendering ( String value ) { if ( ! value . equals ( \"auto\" ) && ! value . equals ( \"crispEdges\" ) && ! value . equals ( \"geometricPrecision\" ) && ! value . equals ( \"optimizeSpeed\" ) ) { throw new IllegalArgumentException ( \"Unrecognised value: \" + value ) ; } this . shapeRendering = value ; }"
+    },
+    {
+      "id": "valid_15100",
+      "line": 15100,
+      "url": "https://github.com/phax/ph-schematron/blob/7475956eed408fb42face4b84684f8d751db0e43/ph-schematron/src/main/java/com/helger/schematron/pure/exchange/PSWriterSettings.java#L82-L91",
+      "query": "Helper method to extract the namespace mapping from the provided Schematron .",
+      "code": "@ Nonnull @ ReturnsMutableCopy public static MapBasedNamespaceContext createNamespaceMapping ( @ Nonnull final PSSchema aSchema ) { final MapBasedNamespaceContext ret = new MapBasedNamespaceContext ( ) ; ret . addDefaultNamespaceURI ( CSchematron . NAMESPACE_SCHEMATRON ) ; for ( final PSNS aItem : aSchema . getAllNSs ( ) ) ret . addMapping ( aItem . getPrefix ( ) , aItem . getUri ( ) ) ; return ret ; }"
+    },
+    {
+      "id": "valid_7539",
+      "line": 7539,
+      "url": "https://github.com/pressgang-ccms/PressGangCCMSModel/blob/d70d6aab347a02a978f3c55c7314ab5eeea806c5/src/main/java/org/jboss/pressgang/ccms/model/Project.java#L137-L190",
+      "query": "Generates a HTML formatted and categorized list of the tags that are associated with this topic",
+      "code": "@ Transient public String getTagsList ( final boolean brLineBreak ) { // define the line breaks for html and for tooltips final String lineBreak = brLineBreak ? \"<br/>\" : \"\\n\" ; final String boldStart = brLineBreak ? \"<b>\" : \"\" ; final String boldEnd = brLineBreak ? \"</b>\" : \"\" ; final TreeMap < NameIDSortMap , ArrayList < String > > tags = new TreeMap < NameIDSortMap , ArrayList < String > > ( ) ; for ( final TagToProject tagToProject : tagToProjects ) { final Tag tag = tagToProject . getTag ( ) ; final Set < TagToCategory > tagToCategories = tag . getTagToCategories ( ) ; if ( tagToCategories . size ( ) == 0 ) { NameIDSortMap categoryDetails = new NameIDSortMap ( \"Uncategorised\" , - 1 , 0 ) ; if ( ! tags . containsKey ( categoryDetails ) ) tags . put ( categoryDetails , new ArrayList < String > ( ) ) ; tags . get ( categoryDetails ) . add ( tag . getTagName ( ) ) ; } else { for ( final TagToCategory category : tagToCategories ) { NameIDSortMap categoryDetails = new NameIDSortMap ( category . getCategory ( ) . getCategoryName ( ) , category . getCategory ( ) . getCategoryId ( ) , category . getCategory ( ) . getCategorySort ( ) == null ? 0 : category . getCategory ( ) . getCategorySort ( ) ) ; if ( ! tags . containsKey ( categoryDetails ) ) tags . put ( categoryDetails , new ArrayList < String > ( ) ) ; tags . get ( categoryDetails ) . add ( tag . getTagName ( ) ) ; } } } String tagsList = \"\" ; for ( final NameIDSortMap key : tags . keySet ( ) ) { // sort alphabetically Collections . sort ( tags . get ( key ) ) ; if ( tagsList . length ( ) != 0 ) tagsList += lineBreak ; tagsList += boldStart + key . getName ( ) + boldEnd + \": \" ; String thisTagList = \"\" ; for ( final String tag : tags . get ( key ) ) { if ( thisTagList . length ( ) != 0 ) thisTagList += \", \" ; thisTagList += tag ; } tagsList += thisTagList + \" \" ; } return tagsList ; }"
+    },
+    {
+      "id": "valid_16306",
+      "line": 16306,
+      "url": "https://github.com/robolectric/robolectric/blob/4fa79a2c72f8abbf742ab920419653c207b41d62/shadows/framework/src/main/java/org/robolectric/shadows/ShadowResolveInfo.java#L19-L21",
+      "query": "Creates a ResolveInfo .",
+      "code": "public static ResolveInfo newResolveInfo ( String displayName , String packageName ) { return newResolveInfo ( displayName , packageName , null ) ; }"
+    },
+    {
+      "id": "valid_21923",
+      "line": 21923,
+      "url": "https://github.com/fge/grappa/blob/7ade86b8371aec4e2b9a6815a85cf88a12eba6e4/src/main/java/com/github/fge/grappa/misc/RangeMatcherBuilder.java#L95-L101",
+      "query": "Return a rule with an exact number of cycles to run",
+      "code": "public Rule times ( final int nrCycles ) { Preconditions . checkArgument ( nrCycles >= 0 , \"illegal repetition number specified (\" + nrCycles + \"), must be 0 or greater\" ) ; return range ( Range . singleton ( nrCycles ) ) ; }"
+    },
+    {
+      "id": "valid_9743",
+      "line": 9743,
+      "url": "https://github.com/Azure/azure-storage-android/blob/2c643c37c6b8c9081058add284c601a2393afc93/microsoft-azure-storage/src/com/microsoft/azure/storage/core/SharedAccessSignatureHelper.java#L337-L346",
+      "query": "Get the signature hash embedded inside the Shared Access Signature for queue service .",
+      "code": "public static String generateSharedAccessSignatureHashForQueue ( final SharedAccessQueuePolicy policy , final String accessPolicyIdentifier , final String resourceName , final IPRange ipRange , final SharedAccessProtocols protocols , final ServiceClient client ) throws InvalidKeyException , StorageException { final String stringToSign = generateSharedAccessSignatureStringToSign ( policy , resourceName , ipRange , protocols , accessPolicyIdentifier ) ; return generateSharedAccessSignatureHashHelper ( stringToSign , client . getCredentials ( ) ) ; }"
+    },
+    {
+      "id": "valid_196",
+      "line": 196,
+      "url": "https://github.com/pressgang-ccms/PressGangCCMSModel/blob/d70d6aab347a02a978f3c55c7314ab5eeea806c5/src/main/java/org/jboss/pressgang/ccms/model/Topic.java#L315-L322",
+      "query": "This function will take the XML in the topicXML String and use it to generate a text only view . The text extraction uses Jericho - http : // jericho . htmlparser . net /",
+      "code": "@ Transient public String getTopicSearchText ( ) { if ( topicXML == null ) return \"\" ; final Source source = new Source ( topicXML ) ; source . fullSequentialParse ( ) ; return source . getTextExtractor ( ) . toString ( ) ; }"
+    },
+    {
+      "id": "valid_5390",
+      "line": 5390,
+      "url": "https://github.com/simpligility/android-maven-plugin/blob/4d54d38b03bd3601bc25ab314719626a623da460/src/main/java/com/simpligility/maven/plugins/android/common/FileRetriever.java#L30-L44",
+      "query": "Finds the files in the supplied folder that match the configured includes .",
+      "code": "public String [ ] getFileNames ( File baseDirectory ) { if ( ! baseDirectory . exists ( ) ) { return new String [ 0 ] ; } final DirectoryScanner directoryScanner = new DirectoryScanner ( ) ; directoryScanner . setBasedir ( baseDirectory ) ; directoryScanner . setIncludes ( includes ) ; directoryScanner . addDefaultExcludes ( ) ; directoryScanner . scan ( ) ; return directoryScanner . getIncludedFiles ( ) ; }"
+    },
+    {
+      "id": "valid_26309",
+      "line": 26309,
+      "url": "https://github.com/twitter/elephant-bird/blob/62642c935198aa0ff968f48669c7e654b42dfbf0/core/src/main/java/com/twitter/elephantbird/util/Inflection.java#L143-L154",
+      "query": "Return the pluralized version of a word .",
+      "code": "public static String pluralize ( String word ) { if ( isUncountable ( word ) ) { return word ; } else { for ( Inflection inflection : plurals_ ) { if ( inflection . match ( word ) ) { return inflection . replace ( word ) ; } } return word ; } }"
+    },
+    {
+      "id": "valid_15219",
+      "line": 15219,
+      "url": "https://github.com/google/guava/blob/7155d12b70a2406fa84d94d4b8b3bc108e89abfd/guava/src/com/google/common/util/concurrent/Uninterruptibles.java#L344-L367",
+      "query": "Invokes semaphore . Semaphore#tryAcquire ( int long TimeUnit ) tryAcquire ( permits timeout unit ) uninterruptibly .",
+      "code": "@ GwtIncompatible // concurrency @ SuppressWarnings ( \"GoodTime\" ) // should accept a java.time.Duration public static boolean tryAcquireUninterruptibly ( Semaphore semaphore , int permits , long timeout , TimeUnit unit ) { boolean interrupted = false ; try { long remainingNanos = unit . toNanos ( timeout ) ; long end = System . nanoTime ( ) + remainingNanos ; while ( true ) { try { // Semaphore treats negative timeouts just like zero. return semaphore . tryAcquire ( permits , remainingNanos , NANOSECONDS ) ; } catch ( InterruptedException e ) { interrupted = true ; remainingNanos = end - System . nanoTime ( ) ; } } } finally { if ( interrupted ) { Thread . currentThread ( ) . interrupt ( ) ; } } }"
+    },
+    {
+      "id": "valid_12120",
+      "line": 12120,
+      "url": "https://github.com/nutzam/nutz/blob/a38694d5cbda2692e7931ab093c168487a6a4bfe/src/org/nutz/json/Json.java#L418-L422",
+      "query": "从 JSON 字符串中，根据获取某种指定类型的 Map 对象。 请参看函数 ‘Object fromJson ( Type type CharSequence cs ) ’ 的描述",
+      "code": "@ SuppressWarnings ( \"unchecked\" ) public static < T > Map < String , T > fromJsonAsMap ( Class < T > eleType , CharSequence cs ) { return ( Map < String , T > ) fromJson ( NutType . mapStr ( eleType ) , cs ) ; }"
+    },
+    {
+      "id": "valid_9732",
+      "line": 9732,
+      "url": "https://github.com/pushbit/sprockets-android/blob/b667fb56bc9cfc9d7587ddcdb3b6bf7d79726882/sprockets/src/main/java/net/sf/sprockets/view/Animators.java#L51-L53",
+      "query": "Scale in the View to full size .",
+      "code": "public static ViewPropertyAnimator scaleIn ( View view ) { return scale ( view , 1.0f , enterScreen ( ) , R . integer . anim_duration_enter ) ; }"
+    },
+    {
+      "id": "valid_5232",
+      "line": 5232,
+      "url": "https://github.com/eFaps/eFaps-WebApp/blob/785c1aba0860dd65c673f123214fbe8c24ebdb17/src/main/java/org/efaps/ui/wicket/models/objects/UIMenuItem.java#L635-L643",
+      "query": "Store the Information in the Session .",
+      "code": "private void storeInSession ( ) { try { Context . getThreadContext ( ) . setSessionAttribute ( getCacheKey ( ) , isExpanded ( ) ) ; } catch ( final EFapsException e ) { UIMenuItem . LOG . error ( \"Error storing Session info for UIMenuItem called by Command with UUID: {}\" , getCommandUUID ( ) , e ) ; } }"
+    },
+    {
+      "id": "valid_7346",
+      "line": 7346,
+      "url": "https://github.com/reactor/reactor-core/blob/df2eba4ab7d2393e1a942ce972c3307fbbd47ff9/reactor-core/src/main/java/reactor/core/publisher/Mono.java#L3882-L3884",
+      "query": "Give this Mono a chance to resolve within a specified time frame but complete if it doesn t . This works a bit like #timeout ( Duration ) except that the resulting Mono completes rather than errors when the timer expires . The timeframe is evaluated using the provided Scheduler .",
+      "code": "public final Mono < T > take ( Duration duration , Scheduler timer ) { return takeUntilOther ( Mono . delay ( duration , timer ) ) ; }"
+    },
+    {
+      "id": "valid_11978",
+      "line": 11978,
+      "url": "https://github.com/fastconnect/tibco-bwmaven/blob/09637c0e9f029fff41a7d84078965b63d261aed2/bw-maven-plugin/src/main/java/fr/fastconnect/factory/tibco/bw/maven/source/alias/RepositoryModel.java#L71-L77",
+      "query": "This will initialize the Repository object which is a JAXB representation of the Repository root - element of TIBCO . aliaslib files using the schema with http : // www . tibco . com / xmlns / repo / types / 2002 namespace .",
+      "code": "private void initRepositoryModel ( ) throws JAXBException { jaxbContext = JAXBContext . newInstance ( ObjectFactory . class ) ; Unmarshaller jaxbUnmarshaller = jaxbContext . createUnmarshaller ( ) ; Object o = jaxbUnmarshaller . unmarshal ( xmlFile ) ; this . repository = ( Repository ) o ; }"
+    },
+    {
+      "id": "valid_3370",
+      "line": 3370,
+      "url": "https://github.com/simpligility/android-maven-plugin/blob/4d54d38b03bd3601bc25ab314719626a623da460/src/main/java/com/simpligility/maven/plugins/android/phase01generatesources/GenerateSourcesMojo.java#L381-L402",
+      "query": "Extract the source dependencies .",
+      "code": "protected void extractSourceDependencies ( ) throws MojoExecutionException { for ( Artifact artifact : getDirectDependencyArtifacts ( ) ) { String type = artifact . getType ( ) ; if ( type . equals ( APKSOURCES ) ) { getLog ( ) . debug ( \"Detected apksources dependency \" + artifact + \" with file \" + artifact . getFile ( ) + \". Will resolve and extract...\" ) ; final File apksourcesFile = resolveArtifactToFile ( artifact ) ; getLog ( ) . debug ( \"Extracting \" + apksourcesFile + \"...\" ) ; extractApksources ( apksourcesFile ) ; } } if ( extractedDependenciesJavaResources . exists ( ) ) { projectHelper . addResource ( project , extractedDependenciesJavaResources . getAbsolutePath ( ) , null , null ) ; project . addCompileSourceRoot ( extractedDependenciesJavaSources . getAbsolutePath ( ) ) ; } }"
+    },
+    {
+      "id": "valid_3071",
+      "line": 3071,
+      "url": "https://github.com/mongodb/mongo-java-driver/blob/a92d47e2e9f2fca55d09229a0a2e2cdc714db085/driver-core/src/main/com/mongodb/WriteConcern.java#L546-L548",
+      "query": "Constructs a new WriteConcern from the current one and the specified integer - based value for w",
+      "code": "public WriteConcern withW ( final int w ) { return new WriteConcern ( Integer . valueOf ( w ) , wTimeoutMS , fsync , journal ) ; }"
+    },
+    {
+      "id": "valid_13627",
+      "line": 13627,
+      "url": "https://github.com/socialize/socialize-sdk-android/blob/23044d66c83718fe5c3f6f4b7b4033ac5b06fbee/sdk/src/com/socialize/oauth/signpost/http/HttpParameters.java#L199-L214",
+      "query": "Concatenates all values for the given key to a list of key / value pairs suitable for use in a URL query string .",
+      "code": "public String getAsQueryString ( Object key ) { StringBuilder sb = new StringBuilder ( ) ; key = OAuth . percentEncode ( ( String ) key ) ; Set < String > values = wrappedMap . get ( key ) ; if ( values == null ) { return key + \"=\" ; } Iterator < String > iter = values . iterator ( ) ; while ( iter . hasNext ( ) ) { sb . append ( key + \"=\" + iter . next ( ) ) ; if ( iter . hasNext ( ) ) { sb . append ( \"&\" ) ; } } return sb . toString ( ) ; }"
+    },
+    {
+      "id": "valid_3205",
+      "line": 3205,
+      "url": "https://github.com/eFaps/eFaps-WebApp/blob/785c1aba0860dd65c673f123214fbe8c24ebdb17/src/main/java/org/efaps/ui/wicket/models/objects/AbstractUIPageObject.java#L417-L422",
+      "query": "Register oid .",
+      "code": "public String registerOID ( final String _oid ) { final String ret = RandomUtil . randomAlphanumeric ( 8 ) ; getUiID2Oid ( ) . put ( ret , _oid ) ; return ret ; }"
+    },
+    {
+      "id": "valid_12855",
+      "line": 12855,
+      "url": "https://github.com/reactor/reactor-core/blob/df2eba4ab7d2393e1a942ce972c3307fbbd47ff9/reactor-core/src/main/java/reactor/core/publisher/Mono.java#L677-L683",
+      "query": "Uses a resource generated by a supplier for each individual Subscriber while streaming the value from a Mono derived from the same resource and makes sure the resource is released if the sequence terminates or the Subscriber cancels . Eager resource cleanup happens just before the source termination and exceptions raised by the cleanup Consumer may override the terminal event . Non - eager cleanup will drop any exception .",
+      "code": "public static < T , D > Mono < T > using ( Callable < ? extends D > resourceSupplier , Function < ? super D , ? extends Mono < ? extends T > > sourceSupplier , Consumer < ? super D > resourceCleanup , boolean eager ) { return onAssembly ( new MonoUsing <> ( resourceSupplier , sourceSupplier , resourceCleanup , eager ) ) ; }"
+    },
+    {
+      "id": "valid_12249",
+      "line": 12249,
+      "url": "https://github.com/mongodb/mongo-java-driver/blob/a92d47e2e9f2fca55d09229a0a2e2cdc714db085/bson/src/main/org/bson/BsonDocument.java#L833-L837",
+      "query": "Gets a JSON representation of this document using the given {",
+      "code": "public String toJson ( final JsonWriterSettings settings ) { StringWriter writer = new StringWriter ( ) ; new BsonDocumentCodec ( ) . encode ( new JsonWriter ( writer , settings ) , this , EncoderContext . builder ( ) . build ( ) ) ; return writer . toString ( ) ; }"
+    },
+    {
+      "id": "valid_22531",
+      "line": 22531,
+      "url": "https://github.com/bit-man/SwissArmyJavaGit/blob/ba045a76d1a3ae6d07272520501daebf5159a8bd/javagit/src/main/java/edu/nyu/cs/javagit/api/Ref.java#L163-L176",
+      "query": "Creates a Ref of type HEAD .",
+      "code": "public static Ref createHeadRef ( int headOffset ) { CheckUtilities . checkIntArgumentGreaterThan ( headOffset , - 1 , \"headOffset\" ) ; if ( 0 == headOffset ) { return HEAD ; } else if ( 1 == headOffset ) { return HEAD_1 ; } Ref cn = new Ref ( ) ; cn . refType = RefType . HEAD ; cn . headOffset = headOffset ; return cn ; }"
+    },
+    {
+      "id": "valid_9209",
+      "line": 9209,
+      "url": "https://github.com/seanchenxi/gwt-storage/blob/fb2f97991af14d60a7693e0cf8f277fc34e90f7f/src/main/java/com/seanchenxi/gwt/storage/client/StorageExt.java#L236-L254",
+      "query": "Store the specified value with the specified key in this storage .",
+      "code": "public < T > void put ( StorageKey < T > key , T value ) throws SerializationException , StorageQuotaExceededException { if ( value == null ) { throw new NullPointerException ( ) ; } try { String data = StorageUtils . serialize ( key . getClazz ( ) , value ) ; // Update store and cache String oldData = storage . getItem ( key . name ( ) ) ; storage . setItem ( key . name ( ) , data ) ; T oldValue = cache . put ( key , value ) ; fireEvent ( StorageChangeEvent . ChangeType . PUT , key , value , oldValue , data , oldData ) ; } catch ( JavaScriptException e ) { String msg = e . getMessage ( ) ; if ( msg != null && msg . contains ( \"QUOTA\" ) && msg . contains ( \"DOM\" ) ) { throw new StorageQuotaExceededException ( key , e ) ; } throw e ; } }"
+    },
+    {
+      "id": "valid_1412",
+      "line": 1412,
+      "url": "https://github.com/mongodb/mongo-java-driver/blob/a92d47e2e9f2fca55d09229a0a2e2cdc714db085/bson/src/main/org/bson/types/ObjectId.java#L414-L417",
+      "query": "Creates an ObjectId using time machine and inc values . The Java driver used to create all ObjectIds this way but it does not match the ObjectId specification which requires four values not three . This major release of the Java driver conforms to the specification but still supports clients that are relying on the behavior of the previous major release by providing this explicit factory method that takes three parameters instead of four .",
+      "code": "@ Deprecated public static ObjectId createFromLegacyFormat ( final int time , final int machine , final int inc ) { return new ObjectId ( time , machine , inc ) ; }"
+    },
+    {
+      "id": "valid_27651",
+      "line": 27651,
+      "url": "https://github.com/mongodb/mongo-java-driver/blob/a92d47e2e9f2fca55d09229a0a2e2cdc714db085/driver-legacy/src/main/com/mongodb/client/jndi/MongoClientFactory.java#L65-L106",
+      "query": "This implementation will create instances of MongoClient based on a connection string conforming to the format specified in MongoClientURI . The connection string is specified in one of two ways : As the String value of a property in the environment parameter with a key of connectionString As the String value of a RefAddr with type connectionString in an obj parameter of type Reference",
+      "code": "@ Override public Object getObjectInstance ( final Object obj , final Name name , final Context nameCtx , final Hashtable < ? , ? > environment ) throws Exception { // Some app servers, e.g. Wildfly, use the environment to pass location information to an ObjectFactory String connectionString = null ; if ( environment . get ( CONNECTION_STRING ) instanceof String ) { connectionString = ( String ) environment . get ( CONNECTION_STRING ) ; } if ( connectionString == null || connectionString . isEmpty ( ) ) { LOGGER . debug ( format ( \"No '%s' property in environment.  Casting 'obj' to java.naming.Reference to look for a \" + \"javax.naming.RefAddr with type equal to '%s'\" , CONNECTION_STRING , CONNECTION_STRING ) ) ; // Some app servers, e.g. Tomcat, pass obj as an instance of javax.naming.Reference and pass location information in a // javax.naming.RefAddr if ( obj instanceof Reference ) { Enumeration < RefAddr > props = ( ( Reference ) obj ) . getAll ( ) ; while ( props . hasMoreElements ( ) ) { RefAddr addr = props . nextElement ( ) ; if ( addr != null ) { if ( CONNECTION_STRING . equals ( addr . getType ( ) ) ) { if ( addr . getContent ( ) instanceof String ) { connectionString = ( String ) addr . getContent ( ) ; break ; } } } } } } if ( connectionString == null || connectionString . isEmpty ( ) ) { throw new MongoException ( format ( \"Could not locate '%s' in either environment or obj\" , CONNECTION_STRING ) ) ; } MongoClientURI uri = new MongoClientURI ( connectionString ) ; return new MongoClient ( uri ) ; }"
+    },
+    {
+      "id": "valid_16672",
+      "line": 16672,
+      "url": "https://github.com/h2oai/xgboost-predictor/blob/5db857786c7d07f6d2b050166522e50594b37ee1/xgboost-predictor/src/main/java/biz/k11i/xgboost/Predictor.java#L155-L161",
+      "query": "Generates predictions for given feature vector .",
+      "code": "public float [ ] predict ( FVec feat , boolean output_margin , int ntree_limit ) { float [ ] preds = predictRaw ( feat , ntree_limit ) ; if ( ! output_margin ) { preds = obj . predTransform ( preds ) ; } return preds ; }"
+    },
+    {
+      "id": "valid_19800",
+      "line": 19800,
+      "url": "https://github.com/linkedin/parseq/blob/35b194c2837ad45c36e80c2333c5feeb561ca24e/subprojects/parseq/src/main/java/com/linkedin/parseq/internal/PlanContext.java#L141-L150",
+      "query": "Creates a new PlanContext from the current plan for the given root Task . The new plan can be completed independently from the current plan .",
+      "code": "public PlanContext fork ( Task < ? > root ) { int pending ; while ( ( pending = _pending . get ( ) ) > 0 ) { if ( _pending . compareAndSet ( pending , pending + 1 ) ) { return new PlanContext ( root , _id , _engine , _taskExecutor , _timerScheduler , _planClass , _taskLogger , _relationshipsBuilder , p -> done ( ) ) ; } } return null ; }"
+    },
+    {
+      "id": "valid_4148",
+      "line": 4148,
+      "url": "https://github.com/Hack23/cia/blob/223312ca0eec74888a57a060de5b164f95a7785f/citizen-intelligence-agency/src/main/java/com/hack23/cia/web/impl/ui/application/views/common/AbstractView.java#L283-L300",
+      "query": "Creates the top title header .",
+      "code": "private static void createTopTitleHeader ( final HorizontalLayout topHeader ) { final HorizontalLayout topTitleHeadertPanel = new HorizontalLayout ( ) ; final Label titleLabel = new Label ( \"Citizen Intelligence Agency\" ) ; titleLabel . setStyleName ( \"Header\" ) ; topTitleHeadertPanel . addComponent ( titleLabel ) ; topTitleHeadertPanel . setComponentAlignment ( titleLabel , Alignment . MIDDLE_LEFT ) ; final Label sloganLabel = new Label ( \"// Tracking politicians like bugs!\" ) ; sloganLabel . setStyleName ( \"HeaderSlogan\" ) ; topTitleHeadertPanel . addComponent ( sloganLabel ) ; topTitleHeadertPanel . setComponentAlignment ( sloganLabel , Alignment . MIDDLE_RIGHT ) ; topHeader . addComponent ( topTitleHeadertPanel ) ; topHeader . setComponentAlignment ( topTitleHeadertPanel , Alignment . MIDDLE_LEFT ) ; topHeader . setExpandRatio ( topTitleHeadertPanel , ContentRatio . GRID ) ; }"
+    },
+    {
+      "id": "valid_13568",
+      "line": 13568,
+      "url": "https://github.com/reactor/reactor-core/blob/df2eba4ab7d2393e1a942ce972c3307fbbd47ff9/reactor-core/src/main/java/reactor/core/publisher/Hooks.java#L222-L231",
+      "query": "Add or replace a named Publisher operator interceptor for the last operator created in every flow ( Flux or Mono ) . The passed function is applied to the original operator Publisher and can return a different Publisher on the condition that it generically maintains the same data type as the original . Use of the Flux / Mono APIs is discouraged as it will recursively call this hook leading to StackOverflowError . Note that sub - hooks are cumulative . Invoking this method twice with the same key will replace the old sub - hook with that name but keep the execution order ( eg . A - h1 B - h2 A - h3 will keep A - B execution order leading to hooks h3 then h2 being executed ) . Removing a particular key using #resetOnLastOperator ( String ) then adding it back will result in the execution order changing ( the later sub - hook being executed last ) . Can be fully reset via #resetOnLastOperator () . This pointcut function cannot make use of Flux Mono or ParallelFlux APIs as it would lead to a recursive call to the hook : the operator calls would effectively invoke onEachOperator from onEachOperator .",
+      "code": "public static void onLastOperator ( String key , Function < ? super Publisher < Object > , ? extends Publisher < Object > > onLastOperator ) { Objects . requireNonNull ( key , \"key\" ) ; Objects . requireNonNull ( onLastOperator , \"onLastOperator\" ) ; log . debug ( \"Hooking onLastOperator: {}\" , key ) ; synchronized ( log ) { onLastOperatorHooks . put ( key , onLastOperator ) ; onLastOperatorHook = createOrUpdateOpHook ( onLastOperatorHooks . values ( ) ) ; } }"
+    },
+    {
+      "id": "valid_2585",
+      "line": 2585,
+      "url": "https://github.com/conveyal/gtfs-lib/blob/ba9e19563af9f52d4eb0eac60327d9f39ebd19f7/src/main/java/com/conveyal/gtfs/loader/JdbcGtfsLoader.java#L559-L566",
+      "query": "Protect against SQL injection . The only place we include arbitrary input in SQL is the column names of tables . Implicitly ( looking at all existing table names ) these should consist entirely of lowercase letters and underscores .",
+      "code": "public static String sanitize ( String string , SQLErrorStorage errorStorage ) { String clean = string . replaceAll ( \"[^\\\\p{Alnum}_]\" , \"\" ) ; if ( ! clean . equals ( string ) ) { LOG . warn ( \"SQL identifier '{}' was sanitized to '{}'\" , string , clean ) ; if ( errorStorage != null ) errorStorage . storeError ( NewGTFSError . forFeed ( COLUMN_NAME_UNSAFE , string ) ) ; } return clean ; }"
+    },
+    {
+      "id": "valid_20422",
+      "line": 20422,
+      "url": "https://github.com/google/guava/blob/7155d12b70a2406fa84d94d4b8b3bc108e89abfd/android/guava/src/com/google/common/collect/TreeBasedTable.java#L313-L349",
+      "query": "Overridden column iterator to return columns values in globally sorted order .",
+      "code": "@ Override Iterator < C > createColumnKeyIterator ( ) { final Comparator < ? super C > comparator = columnComparator ( ) ; final Iterator < C > merged = Iterators . mergeSorted ( Iterables . transform ( backingMap . values ( ) , new Function < Map < C , V > , Iterator < C > > ( ) { @ Override public Iterator < C > apply ( Map < C , V > input ) { return input . keySet ( ) . iterator ( ) ; } } ) , comparator ) ; return new AbstractIterator < C > ( ) { @ NullableDecl C lastValue ; @ Override protected C computeNext ( ) { while ( merged . hasNext ( ) ) { C next = merged . next ( ) ; boolean duplicate = lastValue != null && comparator . compare ( next , lastValue ) == 0 ; // Keep looping till we find a non-duplicate value. if ( ! duplicate ) { lastValue = next ; return lastValue ; } } lastValue = null ; // clear reference to unused data return endOfData ( ) ; } } ; }"
+    },
+    {
+      "id": "valid_10329",
+      "line": 10329,
+      "url": "https://github.com/bit-man/SwissArmyJavaGit/blob/ba045a76d1a3ae6d07272520501daebf5159a8bd/javagit/src/main/java/edu/nyu/cs/javagit/client/cli/CliGitAdd.java#L100-L105",
+      "query": "Implementations of < git - add> in verbose mode .",
+      "code": "public GitAddResponse addVerbose ( File repositoryPath , List < File > paths ) throws JavaGitException , IOException { GitAddOptions options = new GitAddOptions ( ) ; options . setVerbose ( true ) ; return add ( repositoryPath , options , paths ) ; }"
+    },
+    {
+      "id": "valid_23538",
+      "line": 23538,
+      "url": "https://github.com/robolectric/robolectric/blob/4fa79a2c72f8abbf742ab920419653c207b41d62/resources/src/main/java/org/robolectric/res/android/ZipFileRO.java#L267-L289",
+      "query": "Create a new FileMap object that spans the data in entry .",
+      "code": "FileMap createEntryFileMap ( ZipEntryRO entry ) { // final _ZipEntryRO *zipEntry = reinterpret_cast<_ZipEntryRO*>(entry); // const ZipEntry& ze = zipEntry->entry; ZipEntry ze = entry . entry ; // int fd = GetFileDescriptor(mHandle); int fd = - 1 ; int actualLen = 0 ; if ( ze . getMethod ( ) == kCompressStored ) { actualLen = toIntExact ( ze . getSize ( ) ) ; } else { actualLen = toIntExact ( ze . getCompressedSize ( ) ) ; } FileMap newMap = new FileMap ( ) ; if ( ! newMap . createFromZip ( mFileName , mHandle . zipFile , entry . entry , actualLen , true ) ) { // delete newMap; return null ; } return newMap ; }"
+    },
+    {
+      "id": "valid_23135",
+      "line": 23135,
+      "url": "https://github.com/camunda-consulting/code/blob/11f89fbfcca7c8847fefc724cc65ee4de048f61d/snippets/data-in-processes/src/main/java/org/camunda/consulting/patterns/guard/Guards.java#L131-L136",
+      "query": "Checks if a global variable is set .",
+      "code": "public static void checkIsSetGlobal ( final DelegateExecution execution , final String variableName ) { checkArgument ( variableName != null , VARIABLE_NAME_MUST_BE_NOT_NULL ) ; final Object variable = execution . getVariable ( variableName ) ; checkState ( variable != null , format ( CONDITION_VIOLATED + \"Global variable '%s' is not set.\" , execution . getCurrentActivityId ( ) , variableName ) ) ; }"
+    },
+    {
+      "id": "valid_12935",
+      "line": 12935,
+      "url": "https://github.com/Netflix/Fenzo/blob/3c1d8fc84027900231756e5072f0e1de303772cf/fenzo-core/src/main/java/com/netflix/fenzo/plugins/UniqueHostAttrConstraint.java#L96-L118",
+      "query": "Determines whether a particular target host is appropriate for a particular task request by rejecting any host that has the same value for the unique constraint attribute as another host that is already assigned a co - task of the specified task request .",
+      "code": "@ Override public Result evaluate ( TaskRequest taskRequest , VirtualMachineCurrentState targetVM , TaskTrackerState taskTrackerState ) { Set < String > coTasks = coTasksGetter . call ( taskRequest . getId ( ) ) ; String targetHostAttrVal = AttributeUtilities . getAttrValue ( targetVM . getCurrAvailableResources ( ) , hostAttributeName ) ; if ( targetHostAttrVal == null || targetHostAttrVal . isEmpty ( ) ) { return new Result ( false , hostAttributeName + \" attribute unavailable on host \" + targetVM . getCurrAvailableResources ( ) . hostname ( ) ) ; } for ( String coTask : coTasks ) { TaskTracker . ActiveTask activeTask = taskTrackerState . getAllRunningTasks ( ) . get ( coTask ) ; if ( activeTask == null ) activeTask = taskTrackerState . getAllCurrentlyAssignedTasks ( ) . get ( coTask ) ; if ( activeTask != null ) { String usedAttrVal = AttributeUtilities . getAttrValue ( activeTask . getTotalLease ( ) , hostAttributeName ) ; if ( usedAttrVal == null || usedAttrVal . isEmpty ( ) ) return new Result ( false , hostAttributeName + \" attribute unavailable on host \" + activeTask . getTotalLease ( ) . hostname ( ) + \" running co-task \" + coTask ) ; if ( usedAttrVal . equals ( targetHostAttrVal ) ) { return new Result ( false , hostAttributeName + \" \" + targetHostAttrVal + \" already used for another co-task \" + coTask ) ; } } } return new Result ( true , \"\" ) ; }"
+    },
+    {
+      "id": "valid_21442",
+      "line": 21442,
+      "url": "https://github.com/biezhi/wechat-api/blob/4d7458a766752673cec956ea7afd956c3cbe7010/src/main/java/io/github/biezhi/wechat/utils/WeChatUtils.java#L59-L64",
+      "query": "格式化微信消息 处理emoji表情、HTML转义符",
+      "code": "public static String formatMsg ( String msg ) { msg = msg . replace ( \"&lt;\" , \"<\" ) . replace ( \"&gt;\" , \">\" ) . replace ( \"<br/>\" , \"\\n\" ) ; return emojiParse ( msg ) ; }"
+    },
+    {
+      "id": "valid_6504",
+      "line": 6504,
+      "url": "https://github.com/naver/nbase-arc/blob/d4ce8a258527160c09b55e34acc1542651a8bbb3/api/java/src/main/java/com/navercorp/redis/cluster/triples/BinaryTriplesRedisClusterClient.java#L275-L278",
+      "query": "Slexists .",
+      "code": "public void slexists ( final byte [ ] keyspace , final byte [ ] uid , final byte [ ] serviceCode , final byte [ ] key , final byte [ ] value ) { sendCommand ( Command . S3LEXISTS , keyspace , uid , serviceCode , key , value ) ; }"
+    },
+    {
+      "id": "valid_26564",
+      "line": 26564,
+      "url": "https://github.com/conveyal/gtfs-lib/blob/ba9e19563af9f52d4eb0eac60327d9f39ebd19f7/src/main/java/com/conveyal/gtfs/loader/JdbcGtfsLoader.java#L106-L173",
+      "query": "There appears to be no advantage to loading tables in parallel as the whole loading process is I / O bound .",
+      "code": "public FeedLoadResult loadTables ( ) { // This result object will be returned to the caller to summarize the feed and report any critical errors. FeedLoadResult result = new FeedLoadResult ( ) ; try { // Begin tracking time. FIXME: should this follow the connect/register and begin with the table loads? long startTime = System . currentTimeMillis ( ) ; // We get a single connection object and share it across several different methods. // This ensures that actions taken in one method are visible to all subsequent SQL statements. // If we create a schema or table on one connection, then access it in a separate connection, we have no // guarantee that it exists when the accessing statement is executed. connection = dataSource . getConnection ( ) ; File gtfsFile = new File ( gtfsFilePath ) ; this . zip = new ZipFile ( gtfsFilePath ) ; // Generate a unique prefix that will identify this feed. // Prefixes (\"schema\" names) based on feed_id and feed_version get very messy, so we use random unique IDs. // We don't want to use an auto-increment numeric primary key because these need to be alphabetical. // Although ID collisions are theoretically possible, they are improbable in the extreme because our IDs // are long enough to have as much entropy as a UUID. So we don't really need to check for uniqueness and // retry in a loop. // TODO handle the case where we don't want any prefix. this . tablePrefix = randomIdString ( ) ; result . filename = gtfsFilePath ; result . uniqueIdentifier = tablePrefix ; // The order of the following four lines should not be changed because the schema needs to be in place // before the error storage can be constructed, which in turn needs to exist in case any errors are // encountered during the loading process. { createSchema ( connection , tablePrefix ) ; //the SQLErrorStorage constructor expects the tablePrefix to contain the dot separator. this . errorStorage = new SQLErrorStorage ( connection , tablePrefix + \".\" , true ) ; //registerFeed accesses this.tablePrefix which shouldn't contain the dot separator. registerFeed ( gtfsFile ) ; // Include the dot separator in the table prefix from this point onwards. // This allows everything to work even when there's no prefix. this . tablePrefix += \".\" ; } // Load each table in turn, saving some summary information about what happened during each table load result . agency = load ( Table . AGENCY ) ; result . calendar = load ( Table . CALENDAR ) ; result . calendarDates = load ( Table . CALENDAR_DATES ) ; result . routes = load ( Table . ROUTES ) ; result . fareAttributes = load ( Table . FARE_ATTRIBUTES ) ; result . fareRules = load ( Table . FARE_RULES ) ; result . feedInfo = load ( Table . FEED_INFO ) ; result . shapes = load ( Table . SHAPES ) ; result . stops = load ( Table . STOPS ) ; result . transfers = load ( Table . TRANSFERS ) ; result . trips = load ( Table . TRIPS ) ; // refs routes result . frequencies = load ( Table . FREQUENCIES ) ; // refs trips result . stopTimes = load ( Table . STOP_TIMES ) ; result . errorCount = errorStorage . getErrorCount ( ) ; // This will commit and close the single connection that has been shared between all preceding load steps. errorStorage . commitAndClose ( ) ; zip . close ( ) ; result . completionTime = System . currentTimeMillis ( ) ; result . loadTimeMillis = result . completionTime - startTime ; LOG . info ( \"Loading tables took {} sec\" , result . loadTimeMillis / 1000 ) ; } catch ( Exception ex ) { // TODO catch exceptions separately while loading each table so load can continue, store in TableLoadResult LOG . error ( \"Exception while loading GTFS file: {}\" , ex . toString ( ) ) ; ex . printStackTrace ( ) ; result . fatalException = ex . toString ( ) ; } return result ; }"
+    },
+    {
+      "id": "valid_2265",
+      "line": 2265,
+      "url": "https://github.com/naver/nbase-arc/blob/d4ce8a258527160c09b55e34acc1542651a8bbb3/api/java/src/main/java/com/navercorp/redis/cluster/BinaryRedisCluster.java#L915-L931",
+      "query": "Gets the binary tupled set .",
+      "code": "private Set < Tuple > getBinaryTupledSet ( ) { List < byte [ ] > membersWithScores = client . getBinaryMultiBulkReply ( ) ; Set < Tuple > set = new LinkedHashSet < Tuple > ( ) ; if ( membersWithScores == null ) { return set ; } Iterator < byte [ ] > iterator = membersWithScores . iterator ( ) ; if ( iterator == null ) { return set ; } while ( iterator . hasNext ( ) ) { set . add ( new Tuple ( iterator . next ( ) , Double . valueOf ( SafeEncoder . encode ( iterator . next ( ) ) ) ) ) ; } return set ; }"
+    },
+    {
+      "id": "valid_1490",
+      "line": 1490,
+      "url": "https://github.com/jooby-project/jooby/blob/9795b65ccea63c630592f0a320aca2000ca19a8b/modules/jooby-assets/src/main/java/org/jooby/assets/AssetCompiler.java#L452-L457",
+      "query": "Build assets using the given distribution and write output to the provided directory .",
+      "code": "public Map < String , List < File > > build ( final String dist , final File dir ) throws Exception { log . debug ( \"{} aggregators: {}\" , dist , aggregators ) ; aggregators ( aggregators , conf ) ; return buildInternal ( dist , dir ) ; }"
+    },
+    {
+      "id": "valid_24879",
+      "line": 24879,
+      "url": "https://github.com/deib-polimi/SPF2/blob/c5a856ab29116a671fe9bef7035f3efb605dc2a1/sPFFramework/src/main/java/it/polimi/spf/framework/notification/SPFNotificationManager.java#L96-L105",
+      "query": "Saves the trigger on the database .",
+      "code": "public long saveTrigger ( SPFTrigger trigger , String appPackageName ) { trigger = mTriggerTable . saveTrigger ( trigger , appPackageName ) ; if ( trigger != null ) { if ( mHandler != null ) mHandler . postAddTrigger ( trigger ) ; return trigger . getId ( ) ; } else { return - 1 ; } }"
+    },
+    {
+      "id": "valid_7806",
+      "line": 7806,
+      "url": "https://github.com/google/guava/blob/7155d12b70a2406fa84d94d4b8b3bc108e89abfd/guava/src/com/google/common/primitives/Longs.java#L499-L512",
+      "query": "Returns a string containing the supplied long values separated by separator . For example join ( - 1L 2L 3L ) returns the string 1 - 2 - 3 .",
+      "code": "public static String join ( String separator , long ... array ) { checkNotNull ( separator ) ; if ( array . length == 0 ) { return \"\" ; } // For pre-sizing a builder, just get the right order of magnitude StringBuilder builder = new StringBuilder ( array . length * 10 ) ; builder . append ( array [ 0 ] ) ; for ( int i = 1 ; i < array . length ; i ++ ) { builder . append ( separator ) . append ( array [ i ] ) ; } return builder . toString ( ) ; }"
+    },
+    {
+      "id": "valid_10196",
+      "line": 10196,
+      "url": "https://github.com/pressgang-ccms/PressGangCCMSModel/blob/d70d6aab347a02a978f3c55c7314ab5eeea806c5/src/main/java/org/jboss/pressgang/ccms/model/sort/TagToCategorySortingComparator.java#L47-L63",
+      "query": "Sorting order is preferentially used to sort TagToCategory s or the name of the Tag that the TagToCategory s point to are used if both TagToCategory s sorting orders are null .",
+      "code": "@ Override public int compare ( final TagToCategory o1 , final TagToCategory o2 ) { if ( o1 == null && o2 == null ) return 0 ; if ( o1 == null ) return lessThan ; if ( o2 == null ) return greaterThan ; if ( o1 . getSorting ( ) == null && o2 . getSorting ( ) == null ) return compareSecondLevel ( o1 , o2 ) ; if ( o1 . getSorting ( ) == null ) return greaterThan ; if ( o2 . getSorting ( ) == null ) return lessThan ; if ( o1 . getSorting ( ) . equals ( o2 . getSorting ( ) ) ) return compareSecondLevel ( o1 , o2 ) ; return o1 . getSorting ( ) . compareTo ( o2 . getSorting ( ) ) * greaterThan ; }"
+    },
+    {
+      "id": "valid_2617",
+      "line": 2617,
+      "url": "https://github.com/reactor/reactor-core/blob/df2eba4ab7d2393e1a942ce972c3307fbbd47ff9/reactor-core/src/main/java/reactor/core/Exceptions.java#L287-L289",
+      "query": "Check if the given error is a #errorCallbackNotImplemented ( Throwable ) callback not implemented exception in which case its Throwable#getCause () cause will be the propagated error that couldn t be processed .",
+      "code": "public static boolean isErrorCallbackNotImplemented ( @ Nullable Throwable t ) { return t != null && t . getClass ( ) . equals ( ErrorCallbackNotImplemented . class ) ; }"
+    },
+    {
+      "id": "valid_7988",
+      "line": 7988,
+      "url": "https://github.com/ldp4j/ldp4j/blob/4236dfb3a746be390155c1056bbb5a8d4dccc49f/framework/application/api/src/main/java/org/ldp4j/application/vocabulary/TypeAdapter.java#L183-L185",
+      "query": "Transform a given object into an instance of the specified type .",
+      "code": "static < S , T > T adapt ( S object , Class < ? extends T > resultClass ) { return TypeAdapter . < S , T > doCreateAdapter ( resultClass , AdapterMethodValidator . newInstance ( resultClass , object ) ) . adapt ( object ) ; }"
+    },
+    {
+      "id": "valid_3335",
+      "line": 3335,
+      "url": "https://github.com/twitter/elephant-bird/blob/62642c935198aa0ff968f48669c7e654b42dfbf0/pig/src/main/java/com/twitter/elephantbird/pig/util/PigToProtobuf.java#L196-L215",
+      "query": "Converts a DataBag into a List of objects with the type in the given FieldDescriptor . DataBags don t map cleanly to repeated protobuf types so each Tuple has to be unwrapped ( by taking the first element if the type is primitive or by converting the Tuple to a Message if the type is MESSAGE ) and the contents have to be appended to a List .",
+      "code": "private static List < Object > dataBagToRepeatedField ( Builder containingMessageBuilder , FieldDescriptor fieldDescriptor , DataBag bag ) { ArrayList < Object > bagContents = new ArrayList < Object > ( ( int ) bag . size ( ) ) ; Iterator < Tuple > bagIter = bag . iterator ( ) ; while ( bagIter . hasNext ( ) ) { Tuple tuple = bagIter . next ( ) ; if ( fieldDescriptor . getType ( ) == FieldDescriptor . Type . MESSAGE ) { Builder nestedMessageBuilder = containingMessageBuilder . newBuilderForField ( fieldDescriptor ) ; bagContents . add ( tupleToMessage ( ( Builder ) nestedMessageBuilder , tuple ) ) ; } else { try { bagContents . add ( tupleFieldToSingleField ( fieldDescriptor , tuple . get ( 0 ) ) ) ; } catch ( ExecException e ) { LOG . warn ( \"Could not add a value for repeated field with descriptor \" + fieldDescriptor ) ; } } } return bagContents ; }"
+    },
+    {
+      "id": "valid_13635",
+      "line": 13635,
+      "url": "https://github.com/javydreamercsw/validation-manager/blob/ae7d74f514c8fd5a841c5d459cd1cc5445b51630/VM-Core/src/main/java/com/validation/manager/core/server/core/IssueTypeServer.java#L81-L91",
+      "query": "Get an Issue Type by name .",
+      "code": "public static IssueType getType ( String typename ) { IssueType result = null ; for ( IssueType type : new IssueTypeJpaController ( DataBaseManager . getEntityManagerFactory ( ) ) . findIssueTypeEntities ( ) ) { if ( type . getTypeName ( ) . equals ( typename ) ) { result = type ; break ; } } return result ; }"
+    },
+    {
+      "id": "valid_9734",
+      "line": 9734,
+      "url": "https://github.com/ldp4j/ldp4j/blob/4236dfb3a746be390155c1056bbb5a8d4dccc49f/framework/server/core/src/main/java/org/ldp4j/server/controller/EndpointControllerUtils.java#L105-L120",
+      "query": "Link : rel = type headers",
+      "code": "private static void addProtocolSpecificHeaders ( ResponseBuilder builder , Class < ? extends PublicResource > clazz ) { List < Term > types = new ArrayList < Term > ( ) ; if ( PublicRDFSource . class . isAssignableFrom ( clazz ) ) { types . add ( LDP . RESOURCE ) ; } if ( PublicBasicContainer . class . isAssignableFrom ( clazz ) ) { types . add ( LDP . BASIC_CONTAINER ) ; } else if ( PublicDirectContainer . class . isAssignableFrom ( clazz ) ) { types . add ( LDP . DIRECT_CONTAINER ) ; } else if ( PublicIndirectContainer . class . isAssignableFrom ( clazz ) ) { types . add ( LDP . INDIRECT_CONTAINER ) ; } for ( Term type : types ) { builder . header ( MoreHttp . LINK_HEADER , MoreHttp . createLink ( type , \"type\" ) ) ; } }"
+    },
+    {
+      "id": "valid_16456",
+      "line": 16456,
+      "url": "https://github.com/robolectric/robolectric/blob/4fa79a2c72f8abbf742ab920419653c207b41d62/shadows/framework/src/main/java/org/robolectric/shadows/ShadowSubscriptionManager.java#L333-L340",
+      "query": "Uses the map of subscription IDs to phone IDs managed by {",
+      "code": "@ Implementation ( minSdk = LOLLIPOP_MR1 , maxSdk = P ) @ HiddenApi protected static int getPhoneId ( int subId ) { if ( phoneIds . containsKey ( subId ) ) { return phoneIds . get ( subId ) ; } return INVALID_PHONE_INDEX ; }"
+    },
+    {
+      "id": "valid_23841",
+      "line": 23841,
+      "url": "https://github.com/andrezimmermann/dropzone-gwt/blob/ac9472f217799a7a8cdd18ae9d714a8ce3d0c65d/src/main/java/com/github/andrezimmermann/dropzone/client/injector/JavaScriptInjector.java#L23-L28",
+      "query": "Injects the JavaScript code into a <script type = text / javascript > ... < / script > element in the document header .",
+      "code": "public static void inject ( String javascript ) { HeadElement head = getHead ( ) ; ScriptElement element = createScriptElement ( ) ; element . setText ( javascript ) ; head . appendChild ( element ) ; }"
+    },
+    {
+      "id": "valid_13050",
+      "line": 13050,
+      "url": "https://github.com/noties/Markwon/blob/77b34552b93da3b6e2a23ec16a7993c9970a0d62/markwon-core/src/main/java/ru/noties/markwon/core/MarkwonTheme.java#L88-L99",
+      "query": "Factory method to obtain a Builder instance initialized with default values taken from current application theme .",
+      "code": "@ NonNull public static Builder builderWithDefaults ( @ NonNull Context context ) { final Dip dip = Dip . create ( context ) ; return new Builder ( ) . codeBlockMargin ( dip . toPx ( 8 ) ) . blockMargin ( dip . toPx ( 24 ) ) . blockQuoteWidth ( dip . toPx ( 4 ) ) . bulletListItemStrokeWidth ( dip . toPx ( 1 ) ) . headingBreakHeight ( dip . toPx ( 1 ) ) . thematicBreakHeight ( dip . toPx ( 4 ) ) ; }"
+    },
+    {
+      "id": "valid_5476",
+      "line": 5476,
+      "url": "https://github.com/noties/Markwon/blob/77b34552b93da3b6e2a23ec16a7993c9970a0d62/sample/src/main/java/ru/noties/markwon/sample/basicplugins/BasicPluginsActivity.java#L63-L78",
+      "query": "In order to apply paragraph spans a custom plugin should be created ( CorePlugin will take care of everything else ) . Please note that when a plugin is registered and it depends on CorePlugin there is no need to explicitly specify it . By default all plugins that extend AbstractMarkwonPlugin do declare it \\ s dependency on CorePlugin ( {",
+      "code": "private void step_1 ( ) { final String markdown = \"# Hello!\\n\\nA paragraph?\\n\\nIt should be!\" ; final Markwon markwon = Markwon . builder ( this ) . usePlugin ( new AbstractMarkwonPlugin ( ) { @ Override public void configureSpansFactory ( @ NonNull MarkwonSpansFactory . Builder builder ) { builder . setFactory ( Paragraph . class , ( configuration , props ) -> new ForegroundColorSpan ( Color . GREEN ) ) ; } } ) . build ( ) ; markwon . setMarkdown ( textView , markdown ) ; }"
+    },
+    {
+      "id": "valid_13255",
+      "line": 13255,
+      "url": "https://github.com/reactor/reactor-core/blob/df2eba4ab7d2393e1a942ce972c3307fbbd47ff9/reactor-core/src/main/java/reactor/core/publisher/Flux.java#L7930-L7946",
+      "query": "Run subscribe and onSubscribe on a specified Scheduler s Worker . Request will be run on that worker too depending on the requestOnSeparateThread parameter ( which defaults to true in the #subscribeOn ( Scheduler ) version ) . As such placing this operator anywhere in the chain will also impact the execution context of onNext / onError / onComplete signals from the beginning of the chain up to the next occurrence of a #publishOn ( Scheduler ) publishOn . Note that if you are using an eager or blocking Flux#create ( Consumer FluxSink . OverflowStrategy ) as the source it can lead to deadlocks due to requests piling up behind the emitter . Thus this operator has a requestOnSeparateThread parameter which should be set to false in this case . Typically used for slow publisher e . g . blocking IO fast consumer ( s ) scenarios .",
+      "code": "public final Flux < T > subscribeOn ( Scheduler scheduler , boolean requestOnSeparateThread ) { if ( this instanceof Callable ) { if ( this instanceof Fuseable . ScalarCallable ) { try { @ SuppressWarnings ( \"unchecked\" ) T value = ( ( Fuseable . ScalarCallable < T > ) this ) . call ( ) ; return onAssembly ( new FluxSubscribeOnValue <> ( value , scheduler ) ) ; } catch ( Exception e ) { //leave FluxSubscribeOnCallable defer error } } @ SuppressWarnings ( \"unchecked\" ) Callable < T > c = ( Callable < T > ) this ; return onAssembly ( new FluxSubscribeOnCallable <> ( c , scheduler ) ) ; } return onAssembly ( new FluxSubscribeOn <> ( this , scheduler , requestOnSeparateThread ) ) ; }"
+    },
+    {
+      "id": "valid_12698",
+      "line": 12698,
+      "url": "https://github.com/google/guava/blob/7155d12b70a2406fa84d94d4b8b3bc108e89abfd/guava/src/com/google/common/io/Files.java#L660-L663",
+      "query": "Fully maps a file in to memory as per FileChannel#map ( java . nio . channels . FileChannel . MapMode long long ) using the requested MapMode .",
+      "code": "@ Beta public static MappedByteBuffer map ( File file , MapMode mode ) throws IOException { return mapInternal ( file , mode , - 1 ) ; }"
+    },
+    {
+      "id": "valid_7111",
+      "line": 7111,
+      "url": "https://github.com/robolectric/robolectric/blob/4fa79a2c72f8abbf742ab920419653c207b41d62/shadows/framework/src/main/java/org/robolectric/android/XmlResourceParserImpl.java#L476-L528",
+      "query": "protected",
+      "code": "int processNextNodeType ( Node node ) throws XmlPullParserException { switch ( node . getNodeType ( ) ) { case ( Node . ATTRIBUTE_NODE ) : { throw new IllegalArgumentException ( \"ATTRIBUTE_NODE\" ) ; } case ( Node . CDATA_SECTION_NODE ) : { return navigateToNextNode ( node ) ; } case ( Node . COMMENT_NODE ) : { return navigateToNextNode ( node ) ; } case ( Node . DOCUMENT_FRAGMENT_NODE ) : { throw new IllegalArgumentException ( \"DOCUMENT_FRAGMENT_NODE\" ) ; } case ( Node . DOCUMENT_NODE ) : { throw new IllegalArgumentException ( \"DOCUMENT_NODE\" ) ; } case ( Node . DOCUMENT_TYPE_NODE ) : { throw new IllegalArgumentException ( \"DOCUMENT_TYPE_NODE\" ) ; } case ( Node . ELEMENT_NODE ) : { currentNode = node ; return START_TAG ; } case ( Node . ENTITY_NODE ) : { throw new IllegalArgumentException ( \"ENTITY_NODE\" ) ; } case ( Node . ENTITY_REFERENCE_NODE ) : { throw new IllegalArgumentException ( \"ENTITY_REFERENCE_NODE\" ) ; } case ( Node . NOTATION_NODE ) : { throw new IllegalArgumentException ( \"DOCUMENT_TYPE_NODE\" ) ; } case ( Node . PROCESSING_INSTRUCTION_NODE ) : { throw new IllegalArgumentException ( \"DOCUMENT_TYPE_NODE\" ) ; } case ( Node . TEXT_NODE ) : { if ( isWhitespace ( node . getNodeValue ( ) ) ) { // Skip whitespaces return navigateToNextNode ( node ) ; } else { currentNode = node ; return TEXT ; } } default : { throw new RuntimeException ( \"Robolectric -> Unknown node type: \" + node . getNodeType ( ) + \".\" ) ; } } }"
+    },
+    {
+      "id": "valid_25222",
+      "line": 25222,
+      "url": "https://github.com/flow/math/blob/12c1a809720aced976ed22de34fb1457d8eda78f/src/main/java/com/flowpowered/math/TrigMath.java#L190-L203",
+      "query": "Computes the phase theta by computing an arc tangent of y / x Gets the yaw rotation component in radians when looking into the direction specified",
+      "code": "public static double atan2 ( double y , double x ) { if ( y + x == y ) { return y >= 0 ? HALF_PI : - HALF_PI ; } y = atan ( y / x ) ; if ( x < 0 ) { if ( y <= 0 ) { return y + PI ; } else { return y - PI ; } } return y ; }"
+    },
+    {
+      "id": "valid_9293",
+      "line": 9293,
+      "url": "https://github.com/liquibase/liquibase/blob/86a3b30fa6821ac981056f252f918557f5ebcc60/liquibase-core/src/main/java/liquibase/Liquibase.java#L1240-L1244",
+      "query": "Display change log lock information .",
+      "code": "public DatabaseChangeLogLock [ ] listLocks ( ) throws LiquibaseException { checkLiquibaseTables ( false , null , new Contexts ( ) , new LabelExpression ( ) ) ; return LockServiceFactory . getInstance ( ) . getLockService ( database ) . listLocks ( ) ; }"
+    },
+    {
+      "id": "valid_26463",
+      "line": 26463,
+      "url": "https://github.com/google/guava/blob/7155d12b70a2406fa84d94d4b8b3bc108e89abfd/guava/src/com/google/common/util/concurrent/Futures.java#L204-L207",
+      "query": "Returns a ListenableFuture which has an exception set immediately upon construction .",
+      "code": "public static < V > ListenableFuture < V > immediateFailedFuture ( Throwable throwable ) { checkNotNull ( throwable ) ; return new ImmediateFailedFuture < V > ( throwable ) ; }"
+    },
+    {
+      "id": "valid_25704",
+      "line": 25704,
+      "url": "https://github.com/jooby-project/jooby/blob/9795b65ccea63c630592f0a320aca2000ca19a8b/modules/jooby-couchbase/src/main/java/org/jooby/couchbase/N1Q.java#L271-L273",
+      "query": "Qualify and ID to construct and unique ID . Given : model . Beer and ipa this method returns : model . Beer :: ipa .",
+      "code": "public static String qualifyId ( final Class < ? > entityClass , final Object id ) { return qualifyId ( entityClass . getName ( ) , id ) ; }"
+    },
+    {
+      "id": "valid_24380",
+      "line": 24380,
+      "url": "https://github.com/ocpsoft/rewrite/blob/eded0bad0101d119a3a1e67ed3f97a3bc9a8222e/config-prettyfaces/src/main/java/com/ocpsoft/pretty/faces/config/rewrite/RewriteRule.java#L43-L61",
+      "query": "Return true if the match field contains a regex that matches some or all of the given URL false if no match is found .",
+      "code": "public boolean matches ( final String url ) { if ( url != null ) { if ( getMatch ( ) . length ( ) == 0 ) { return true ; } else { Matcher m = pattern . matcher ( url ) . useAnchoringBounds ( outbound ) ; while ( m . find ( ) ) { return true ; } } } return false ; }"
+    },
+    {
+      "id": "valid_2324",
+      "line": 2324,
+      "url": "https://github.com/google/guava/blob/7155d12b70a2406fa84d94d4b8b3bc108e89abfd/guava/src/com/google/common/collect/Serialization.java#L122-L131",
+      "query": "Populates a multiset by reading an input stream as part of deserialization . See {",
+      "code": "static < E > void populateMultiset ( Multiset < E > multiset , ObjectInputStream stream , int distinctElements ) throws IOException , ClassNotFoundException { for ( int i = 0 ; i < distinctElements ; i ++ ) { @ SuppressWarnings ( \"unchecked\" ) // reading data stored by writeMultiset E element = ( E ) stream . readObject ( ) ; int count = stream . readInt ( ) ; multiset . add ( element , count ) ; } }"
+    },
+    {
+      "id": "valid_22765",
+      "line": 22765,
+      "url": "https://github.com/plume-lib/bcel-util/blob/29adb7dd273398df7d0a7abbcd85b1c85e207a0e/src/main/java/org/plumelib/bcelutil/StackMapUtils.java#L615-L628",
+      "query": "Check to see if any of the uninitialized NEW instructions have moved . Again these are rare so a linear pass is fine .",
+      "code": "protected final void update_uninitialized_NEW_offsets ( InstructionList il ) { il . setPositions ( ) ; for ( Map . Entry < InstructionHandle , Integer > e : uninitialized_NEW_map . entrySet ( ) ) { InstructionHandle ih = e . getKey ( ) ; int old_offset = e . getValue ( ) . intValue ( ) ; int new_offset = ih . getPosition ( ) ; if ( old_offset != new_offset ) { update_NEW_object_stack_map_entries ( old_offset , new_offset ) ; e . setValue ( new_offset ) ; } } }"
+    },
+    {
+      "id": "valid_23797",
+      "line": 23797,
+      "url": "https://github.com/karlnicholas/openstates-client/blob/423dd188a093bb7d80325f087a32ae34b323c267/src/main/java/org/openstates/api/OpenStates.java#L161-L208",
+      "query": "Handles the actual API calls and caching .",
+      "code": "public < T > T query ( MethodMap methodMap , ArgMap argMap , Class < T > responseType ) throws OpenStatesException { BufferedReader reader = null ; HttpURLConnection conn = null ; String charSet = \"utf-8\" ; try { if ( isCaching ( methodMap , argMap ) ) { File file = getCacheFile ( methodMap , argMap ) ; long fileLength = file . length ( ) ; logger . fine ( \"Length of File in cache:\" + fileLength + \": \" + file . getName ( ) ) ; if ( fileLength == 0L ) { OpenStates . cacheFileFromAPI ( methodMap , argMap , file , responseType ) ; } reader = new BufferedReader ( new InputStreamReader ( new FileInputStream ( file ) , charSet ) ) ; } else { conn = OpenStates . getConnectionFromAPI ( methodMap , argMap ) ; charSet = getCharset ( conn ) ; // better check it first int rcode = conn . getResponseCode ( ) ; if ( rcode / 100 != 2 ) { String msg = conn . getResponseMessage ( ) ; conn . disconnect ( ) ; throw new OpenStatesException ( rcode , msg , methodMap , argMap , responseType ) ; } reader = new BufferedReader ( new InputStreamReader ( conn . getInputStream ( ) , charSet ) ) ; } return mapper . readValue ( reader , responseType ) ; } catch ( JsonParseException e ) { throw new OpenStatesException ( e , methodMap , argMap , responseType ) ; } catch ( JsonMappingException e ) { throw new OpenStatesException ( e , methodMap , argMap , responseType ) ; } catch ( URISyntaxException e ) { throw new OpenStatesException ( e , methodMap , argMap , responseType ) ; } catch ( IOException e ) { throw new OpenStatesException ( e , methodMap , argMap , responseType ) ; } finally { suspendCache = false ; if ( conn != null ) conn . disconnect ( ) ; if ( reader != null ) { try { reader . close ( ) ; } catch ( IOException e ) { throw new OpenStatesException ( e , methodMap , argMap , responseType ) ; } } } }"
+    },
+    {
+      "id": "valid_5788",
+      "line": 5788,
+      "url": "https://github.com/Netflix/archaius/blob/2c4b0006fdea3b65ad98f6d9dd354a09c8c4ffdd/archaius-core/src/main/java/com/netflix/config/samples/SampleApplication.java#L68-L110",
+      "query": "SampleApplication entrypoint",
+      "code": "public static void main ( String [ ] args ) { //@SuppressWarnings(value = {\"unused\" }) new SampleApplication ( ) ; // Step 1. // Create a Source of Configuration // Here we use a simple ConcurrentMapConfiguration // You can use your own, or use of the pre built ones including JDBCConfigurationSource // which lets you load properties from any RDBMS AbstractConfiguration myConfiguration = new ConcurrentMapConfiguration ( ) ; myConfiguration . setProperty ( \"com.netflix.config.samples.sampleapp.prop1\" , \"value1\" ) ; myConfiguration . setProperty ( \"com.netflix.config.samples.SampleApp.SampleBean.name\" , \"A Coffee Bean from Gautemala\" ) ; // STEP 2: Optional. Dynamic Runtime property change option // We would like to utilize the benefits of obtaining dynamic property // changes // initialize the DynamicPropertyFactory with our configuration source DynamicPropertyFactory . initWithConfigurationSource ( myConfiguration ) ; // STEP 3: Optional. Option to inspect and modify properties using JConsole // We would like to inspect properties via JMX JConsole and potentially // update // these properties too // Register the MBean // // This can be also achieved automatically by setting \"true\" to // system property \"archaius.dynamicPropertyFactory.registerConfigWithJMX\" configMBean = ConfigJMXManager . registerConfigMbean ( myConfiguration ) ; // once this application is launched, launch JConsole and navigate to // the // Config MBean (under the MBeans tab) System . out . println ( \"Started SampleApplication. Launch JConsole to inspect and update properties\" ) ; System . out . println ( \"To see how callback work, update property com.netflix.config.samples.SampleApp.SampleBean.sensitiveBeanData from BaseConfigBean in JConsole\" ) ; SampleBean sampleBean = new SampleBean ( ) ; System . out . println ( \"SampleBean:\" + sampleBean ) ; System . out . println ( sampleBean . getName ( ) ) ; }"
+    },
+    {
+      "id": "valid_19700",
+      "line": 19700,
+      "url": "https://github.com/mongodb/mongo-java-driver/blob/a92d47e2e9f2fca55d09229a0a2e2cdc714db085/driver-core/src/main/com/mongodb/bulk/IndexRequest.java#L326-L332",
+      "query": "Sets the 2dsphere index version number .",
+      "code": "public IndexRequest sphereVersion ( final Integer sphereVersion ) { if ( sphereVersion != null ) { isTrueArgument ( \"sphereIndexVersion must be 1, 2 or 3\" , VALID_SPHERE_INDEX_VERSIONS . contains ( sphereVersion ) ) ; } this . sphereVersion = sphereVersion ; return this ; }"
+    },
+    {
+      "id": "valid_27631",
+      "line": 27631,
+      "url": "https://github.com/fastconnect/tibco-bwmaven/blob/09637c0e9f029fff41a7d84078965b63d261aed2/bw-javaxpath-maven-plugin/src/main/java/fr/fastconnect/factory/tibco/bw/javaxpath/XPathResourceBuilderMojo.java#L75-L97",
+      "query": "MOJO execution method .",
+      "code": "public void execute ( ) throws MojoExecutionException { if ( this . resources . size ( ) == 0 ) { throw new MojoExecutionException ( \"No resources configured\" ) ; } // Prefered to count error instead of failing on the first one. int errCount = 0 ; // Iterate on all configured resources. for ( final XPathResource r : this . resources ) { try { classBytesToBWJavaXPath ( r ) ; } catch ( Exception e ) { super . getLog ( ) . error ( e ) ; errCount ++ ; } } if ( errCount > 0 ) { throw new MojoExecutionException ( \"There was \" + errCount + \" error(s) during goal execution, check above.\" ) ; } }"
+    },
+    {
+      "id": "valid_8463",
+      "line": 8463,
+      "url": "https://github.com/robolectric/robolectric/blob/4fa79a2c72f8abbf742ab920419653c207b41d62/shadows/framework/src/main/java/org/robolectric/android/AccessibilityUtil.java#L144-L162",
+      "query": "Suppress all results that match the given matcher . Suppressed results will not be included in any logs or cause any Exception to be thrown . This capability is useful if there are known issues but checks should still look for regressions .",
+      "code": "@ SuppressWarnings ( \"unchecked\" ) // The generic passed to anyOf public static void setSuppressingResultMatcher ( final Matcher < ? super AccessibilityViewCheckResult > matcher ) { initializeValidator ( ) ; /* Suppress all touch target results, since views all report size as 0x0 */ Matcher < AccessibilityCheckResult > touchTargetResultMatcher = AccessibilityCheckResultUtils . matchesChecks ( Matchers . equalTo ( TouchTargetSizeViewCheck . class ) ) ; Matcher < AccessibilityCheckResult > duplicateBoundsResultMatcher = AccessibilityCheckResultUtils . matchesChecks ( Matchers . equalTo ( DuplicateClickableBoundsViewCheck . class ) ) ; if ( matcher == null ) { validator . setSuppressingResultMatcher ( Matchers . anyOf ( touchTargetResultMatcher , duplicateBoundsResultMatcher ) ) ; } else { validator . setSuppressingResultMatcher ( Matchers . anyOf ( matcher , touchTargetResultMatcher , duplicateBoundsResultMatcher ) ) ; } }"
+    },
+    {
+      "id": "valid_5500",
+      "line": 5500,
+      "url": "https://github.com/google/guava/blob/7155d12b70a2406fa84d94d4b8b3bc108e89abfd/android/guava/src/com/google/common/collect/ImmutableList.java#L291-L297",
+      "query": "Returns an immutable list containing the given elements sorted according to their natural order . The sorting algorithm used is stable so elements that compare as equal will stay in the order in which they appear in the input .",
+      "code": "public static < E extends Comparable < ? super E > > ImmutableList < E > sortedCopyOf ( Iterable < ? extends E > elements ) { Comparable < ? > [ ] array = Iterables . toArray ( elements , new Comparable < ? > [ 0 ] ) ; checkElementsNotNull ( ( Object [ ] ) array ) ; Arrays . sort ( array ) ; return asImmutableList ( array ) ; }"
+    },
+    {
+      "id": "valid_16775",
+      "line": 16775,
+      "url": "https://github.com/mongodb/mongo-java-driver/blob/a92d47e2e9f2fca55d09229a0a2e2cdc714db085/driver-core/src/main/com/mongodb/operation/MapReduceToCollectionOperation.java#L508-L518",
+      "query": "Executing this will return a cursor with your results in .",
+      "code": "@ Override public MapReduceStatistics execute ( final WriteBinding binding ) { return withConnection ( binding , new OperationHelper . CallableWithConnection < MapReduceStatistics > ( ) { @ Override public MapReduceStatistics call ( final Connection connection ) { validateCollation ( connection , collation ) ; return executeCommand ( binding , namespace . getDatabaseName ( ) , getCommand ( connection . getDescription ( ) ) , connection , transformer ( ) ) ; } } ) ; }"
+    },
+    {
+      "id": "valid_13608",
+      "line": 13608,
+      "url": "https://github.com/twitter/elephant-bird/blob/62642c935198aa0ff968f48669c7e654b42dfbf0/pig/src/main/java/com/twitter/elephantbird/pig/load/LzoBaseLoadFunc.java#L143-L154",
+      "query": "A helper method for implementing LoadPushDown#pushProjection ( RequiredFieldList ) .",
+      "code": "protected RequiredFieldResponse pushProjectionHelper ( RequiredFieldList requiredFieldList ) throws FrontendException { try { getUDFProperties ( ) . setProperty ( projectionKey , ObjectSerializer . serialize ( requiredFieldList ) ) ; } catch ( IOException e ) { // not expected throw new FrontendException ( e ) ; } return new RequiredFieldResponse ( true ) ; }"
+    },
+    {
+      "id": "valid_9401",
+      "line": 9401,
+      "url": "https://github.com/airlift/airlift/blob/eb6949a63c998e914f498a7147cefc9dca923d51/concurrent/src/main/java/io/airlift/concurrent/MoreFutures.java#L87-L93",
+      "query": "Attempts to unwrap a throwable that has been wrapped in a {",
+      "code": "public static Throwable unwrapCompletionException ( Throwable throwable ) { if ( throwable instanceof CompletionException ) { return firstNonNull ( throwable . getCause ( ) , throwable ) ; } return throwable ; }"
+    }
+  ]
+}

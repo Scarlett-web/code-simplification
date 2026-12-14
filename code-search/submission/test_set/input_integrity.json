@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "cleaned_inputs_unchanged": true,
+  "old_test_set_unchanged": true,
+  "new_set_uses_cleaned_train_valid_test": true
+}

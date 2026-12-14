@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "split": "test",
+  "seed": 42,
+  "source": {
+    "path": "E:\\FilePackage\\information retrieval\\code-simplification\\code-simplification\\code-search\\data_cleaning\\data\\java\\test.jsonl",
+    "sha256": "aee666197379290b83a8596bdd8855fd15e78b2d6f60253a2ee5a22435686001"
+  },
+  "counts": {
+    "source_records": 24921,
+    "queries": 24921,
+    "unique_codes": 24921,
+    "repeated_query_records": 3024,
+    "duplicate_query_code_pair_records": 0,
+    "query_texts_with_multiple_known_answers": 1604
+  },
+  "candidates_per_query": 1000,
+  "total_pairs_per_model": 24921000,
+  "matrix": {
+    "file": "candidate_indices.npy",
+    "dtype": "uint32",
+    "shape": [
+      24921,
+      1000
+    ],
+    "meaning": "row=query index; cell=zero-based row index in codes.jsonl"
+  },
+  "query_policy": "Keep all valid source queries, including repeated query/code pairs; report duplicates.",
+  "code_policy": "Deduplicate exact space-joined code_tokens; first source occurrence supplies original_code.",
+  "text_policy": "Model code=space-joined code_tokens; query=space-joined docstring_tokens, matching TXT preprocessing.",
+  "candidate_policy": "Uniform sampled distinct negative code indices; exclude all known answers for identical query text; randomly insert the paired answer.",
+  "simplification_contract": "Preserve code id/index and query/candidate mapping; simplify original_code; return simplified code with the same id. Do not simplify queries.",
+  "cross_split_audit": {
+    "train": {
+      "source_sha256": "c11ee0a945aed1e67e59f0a9826c64e801b307aa3c412541f3566f5bdff5fd53",
+      "overlapping_unique_test_codes": 0,
+      "overlapping_test_queries_by_code": 0,
+      "overlapping_unique_query_code_pairs": 0
+    },
+    "valid": {
+      "source_sha256": "cefa27083e8f2228acd59eddcff20c5ec95f9accc1571363744bf1530bb379c9",
+      "overlapping_unique_test_codes": 0,
+      "overlapping_test_queries_by_code": 0,
+      "overlapping_unique_query_code_pairs": 0
+    }
+  },
+  "notes": [
+    "No model inference or tuning is performed.",
+    "This is a documented sampled 1000-candidate protocol, not a claim of byte-identical reproduction of the reference preprocessing.",
+    "Cross-split overlaps are reported, not silently removed from the course test data."
+  ],
+  "files": {
+    "codes.jsonl": {
+      "sha256": "4adbce2097edc8fbccd7deacae8c829ce27f679decd4e93a47a64b0cd862844c",
+      "bytes": 67605463
+    },
+    "queries.jsonl": {
+      "sha256": "ee7fd6ff5e4d3a840a541ce880f9c69160e84e456e4afd5f7be71f60cdceeb8e",
+      "bytes": 12589920
+    },
+    "candidate_indices.npy": {
+      "sha256": "dbd72b0aab2f2ae8131e29b73ec80d5ebe42e9eec41bfd6c12d96b3c4cf41ca3",
+      "bytes": 99684128
+    }
+  }
+}

@@ -15,7 +15,7 @@
 | `scripts/clean_data.py`、`build_test_set.py`、`train.py`、`train_gpu.py` | 清理、构建候选集及训练的来源脚本。复用时需指定本机数据、预训练模型和输出路径 |
 | `cleaning_summary.json` | 数据来源、清理规则、样本数和文件哈希 |
 
-数据文件保存在本地。复现时可将固定验证池放到 `validation_retrieval/pool.json`，或在下方命令中将 `--pool-file validation_retrieval/pool.json` 换成 `--valid-file 清理后的验证集路径 --size 100 --seed 42`。正式测试数据和候选矩阵也由运行者在本地准备。
+验证池、验证集、测试集及固定候选矩阵随本提交提供。克隆后执行 git lfs pull 获取权重和大型数据文件。
 
 ## 复现小规模验证检索
 
