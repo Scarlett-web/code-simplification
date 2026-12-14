@@ -1,0 +1,5 @@
+/dataset/
+/test_set/
+/validation_retrieval/pool.json
+/outputs/
+__pycache__/

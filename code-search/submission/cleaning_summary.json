@@ -1,0 +1,115 @@
+{
+  "version": "java_clean_v1",
+  "seed": 42,
+  "sources": {
+    "train": {
+      "path": "E:\\FilePackage\\information retrieval\\codesearch_data\\train_valid\\java\\train.txt",
+      "sha256": "36a6387ab59908ec1e3f8b2da7422e89a89a36e77e4ceffbe62bdde5b1d6160c"
+    },
+    "valid": {
+      "path": "E:\\FilePackage\\information retrieval\\codesearch_data\\train_valid\\java\\valid.txt",
+      "sha256": "f69ba82c0a753971afd4b592713e14f02601cedec7252929dc0227930ad0e695"
+    },
+    "test": {
+      "path": "E:\\FilePackage\\information retrieval\\codesearch_data\\java_test_0.jsonl\\java_test_0.jsonl",
+      "sha256": "bffb1e89785275a4727922076dd17091dfa61340899324078eee51f4428366db"
+    }
+  },
+  "splits": {
+    "train": {
+      "input_rows": 908886,
+      "input_label_1": 454451,
+      "input_label_0": 454435,
+      "old_negatives_discarded": 454435,
+      "positive_query_changed": 105495,
+      "dropped_positive_placeholder_query": 18739,
+      "dropped_positive_query_without_letters": 21105,
+      "dropped_positive_query_replacement_character": 45,
+      "dropped_positive_code_control_character": 2,
+      "dropped_positive_query_replacement_character_after_decode": 1,
+      "retained_positives": 414559,
+      "output_rows": 829118,
+      "positive_rows": 414559,
+      "negative_rows": 414559,
+      "unique_candidate_codes": 414559,
+      "negative_sampling_seed": 42
+    },
+    "valid": {
+      "input_rows": 30655,
+      "input_label_1": 15328,
+      "positive_query_changed": 3928,
+      "input_label_0": 15327,
+      "old_negatives_discarded": 15327,
+      "dropped_positive_placeholder_query": 408,
+      "dropped_positive_query_without_letters": 810,
+      "retained_positives": 14110,
+      "output_rows": 28220,
+      "positive_rows": 14110,
+      "negative_rows": 14110,
+      "unique_candidate_codes": 14110,
+      "negative_sampling_seed": 43
+    },
+    "test": {
+      "input_rows": 26909,
+      "output_rows": 24921,
+      "query_changed": 6685,
+      "dropped_query_without_letters": 1355,
+      "dropped_placeholder_query": 632,
+      "dropped_query_replacement_character": 1
+    }
+  },
+  "cross_split": {
+    "train__valid": {
+      "exact_shared_codes": 0
+    },
+    "train__test": {
+      "exact_shared_codes": 0
+    },
+    "valid__test": {
+      "exact_shared_codes": 0
+    }
+  },
+  "verification": {
+    "train": {
+      "rows": 829118,
+      "positive_rows": 414559,
+      "negative_rows": 414559,
+      "duplicate_or_conflicting_pairs": 0,
+      "all_negative_codes_from_same_split": true
+    },
+    "valid": {
+      "rows": 28220,
+      "positive_rows": 14110,
+      "negative_rows": 14110,
+      "duplicate_or_conflicting_pairs": 0,
+      "all_negative_codes_from_same_split": true
+    },
+    "test": {
+      "rows": 24921,
+      "duplicate_pairs": 0
+    }
+  },
+  "original_sources_unchanged": true,
+  "other_workspace_files_unchanged": true,
+  "policy": {
+    "query_cleanup": "Unicode-aware placeholder rejection; HTML/Javadoc formatting removal preserving body; reject unrecoverable replacement characters; NFC and whitespace normalization",
+    "negatives": "Discard all original negatives; generate one distinct negative per retained positive within the same split, excluding every known positive code for the cleaned query",
+    "code": "Unchanged; no comment removal or AST rewriting; reject empty/control-character model code",
+    "duplicates": "Deduplicate exact cleaned positive query/code pairs; preserve meaningful short/non-English descriptions and approximate code clones",
+    "unresolved_review": "Comment-overlap and heuristic clone candidates are not automatically removed. No compilation/AST validation. No model training or test-candidate rebuilding."
+  },
+  "files": {
+    "data\\java\\test.jsonl": {
+      "bytes": 83132901,
+      "sha256": "aee666197379290b83a8596bdd8855fd15e78b2d6f60253a2ee5a22435686001"
+    },
+    "data\\java\\train.txt": {
+      "bytes": 816179796,
+      "sha256": "c11ee0a945aed1e67e59f0a9826c64e801b307aa3c412541f3566f5bdff5fd53"
+    },
+    "data\\java\\valid.txt": {
+      "bytes": 24561515,
+      "sha256": "cefa27083e8f2228acd59eddcff20c5ec95f9accc1571363744bf1530bb379c9"
+    }
+  }
+}

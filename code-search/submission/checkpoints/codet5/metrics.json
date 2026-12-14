@@ -1,0 +1,55 @@
+{
+  "config": {
+    "model": "codet5",
+    "models_dir": "models",
+    "data_dir": "data",
+    "output_dir": "/root/autodl-tmp/code-search-clean-v1/outputs/clean_v1/full",
+    "train_samples": 0,
+    "valid_samples": 0,
+    "max_length": 128,
+    "batch_size": 32,
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "threads": 8,
+    "seed": 42,
+    "patience": 1,
+    "resume": false
+  },
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "torch": "2.8.0+cu128",
+  "precision": "bf16 autocast",
+  "train_samples": 829118,
+  "valid_samples": 28220,
+  "removed_overlapping_validation_pairs": 0,
+  "removal_ratio": 0,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.057754232209315616,
+      "validation": {
+        "loss": 0.07619524439488234,
+        "accuracy": 0.9723600283486888,
+        "samples": 28220
+      },
+      "seconds": 2150.382518529892
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.029417526732877407,
+      "validation": {
+        "loss": 0.07922127028410887,
+        "accuracy": 0.9730333097094259,
+        "samples": 28220
+      },
+      "seconds": 2191.5400773473084
+    }
+  ],
+  "status": "completed",
+  "best_validation": {
+    "loss": 0.07619524439488234,
+    "accuracy": 0.9723600283486888,
+    "samples": 28220
+  },
+  "best_epoch": 1,
+  "total_seconds": 4535.839550727978
+}

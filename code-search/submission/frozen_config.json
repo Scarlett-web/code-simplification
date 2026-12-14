@@ -1,0 +1,144 @@
+{
+  "data_version": "java_clean_v1",
+  "models": {
+    "codebert": {
+      "best_epoch": 1,
+      "validation": {
+        "loss": 0.11998278379741782,
+        "accuracy": 0.967611622962438,
+        "samples": 28220
+      },
+      "training_config": {
+        "model": "codebert",
+        "models_dir": "models",
+        "data_dir": "data",
+        "output_dir": "/root/autodl-tmp/code-search-clean-v1/outputs/clean_v1/full",
+        "train_samples": 0,
+        "valid_samples": 0,
+        "max_length": 128,
+        "batch_size": 32,
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "threads": 8,
+        "seed": 42,
+        "patience": 1,
+        "resume": false
+      },
+      "checkpoint_sha256": "d874f861ee866a407c860afce6024e07b32ab92b6ec6a000f756d395e0f3538b",
+      "strict_config_only_reload": "passed"
+    },
+    "codet5": {
+      "best_epoch": 1,
+      "validation": {
+        "loss": 0.07619524439488234,
+        "accuracy": 0.9723600283486888,
+        "samples": 28220
+      },
+      "training_config": {
+        "model": "codet5",
+        "models_dir": "models",
+        "data_dir": "data",
+        "output_dir": "/root/autodl-tmp/code-search-clean-v1/outputs/clean_v1/full",
+        "train_samples": 0,
+        "valid_samples": 0,
+        "max_length": 128,
+        "batch_size": 32,
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "threads": 8,
+        "seed": 42,
+        "patience": 1,
+        "resume": false
+      },
+      "checkpoint_sha256": "94de45811e6db41c87e8ec63cc085280e0da28f2e550e56d013f6a9d132c7480",
+      "strict_config_only_reload": "passed"
+    }
+  },
+  "validation_results": [
+    {
+      "model": "codebert",
+      "device": "cuda",
+      "precision": "float32",
+      "gpu_name": "NVIDIA GeForce RTX 4090 D",
+      "threads": 8,
+      "batch_size": 32,
+      "max_length": 128,
+      "removal_ratio": 0,
+      "queries": 100,
+      "candidates_per_query": 100,
+      "pairs": 10000,
+      "checkpoint": "/root/autodl-tmp/code-search-clean-v1/outputs/clean_v1/full/codebert/best_model.pt",
+      "pool_sha256": "19024411f4912190792e9890d036d8a9b6e072654431e33481af9736d69f17bd",
+      "metrics": {
+        "mrr": 0.9465507246376812,
+        "recall@1": 0.92,
+        "recall@5": 0.98,
+        "recall@10": 0.98
+      },
+      "tie_rule": "score descending, then code ID ascending",
+      "correct_score_ties": 0,
+      "timing": {
+        "load_seconds": 0.7243476714938879,
+        "preprocessing_seconds": 0.26975824125111103,
+        "warmup_seconds": 0.2106567658483982,
+        "forward_seconds": 6.751452941447496,
+        "scoring_seconds": 7.622317159548402,
+        "ranking_seconds": 0.004322463646531105,
+        "scoring_pairs_per_second": 1311.937012155562,
+        "scoring_seconds_per_query": 0.07622317159548402,
+        "total_seconds": 8.835406055673957
+      },
+      "scope": "Small validation development evaluation; not official test results."
+    },
+    {
+      "model": "codet5",
+      "device": "cuda",
+      "precision": "float32",
+      "gpu_name": "NVIDIA GeForce RTX 4090 D",
+      "threads": 8,
+      "batch_size": 32,
+      "max_length": 128,
+      "removal_ratio": 0,
+      "queries": 100,
+      "candidates_per_query": 100,
+      "pairs": 10000,
+      "checkpoint": "/root/autodl-tmp/code-search-clean-v1/outputs/clean_v1/full/codet5/best_model.pt",
+      "pool_sha256": "19024411f4912190792e9890d036d8a9b6e072654431e33481af9736d69f17bd",
+      "metrics": {
+        "mrr": 0.955899766899767,
+        "recall@1": 0.94,
+        "recall@5": 0.98,
+        "recall@10": 0.98
+      },
+      "tie_rule": "score descending, then code ID ascending",
+      "correct_score_ties": 0,
+      "timing": {
+        "load_seconds": 0.4604457728564739,
+        "preprocessing_seconds": 0.26029457710683346,
+        "warmup_seconds": 0.08686705678701401,
+        "forward_seconds": 7.768366111442447,
+        "scoring_seconds": 8.611051490530372,
+        "ranking_seconds": 0.005740981549024582,
+        "scoring_pairs_per_second": 1161.2983630392948,
+        "scoring_seconds_per_query": 0.08611051490530372,
+        "total_seconds": 9.427955977618694
+      },
+      "scope": "Small validation development evaluation; not official test results."
+    }
+  ],
+  "inference_config": {
+    "max_length": 128,
+    "batch_size": 32,
+    "precision": "float32",
+    "device": "cuda",
+    "padding": "dynamic per batch",
+    "query_budget": "at most half of nonspecial token budget"
+  },
+  "validation_pool_sha256": "19024411f4912190792e9890d036d8a9b6e072654431e33481af9736d69f17bd",
+  "sanity_above_random": true,
+  "ready_for_test_baseline": true,
+  "notes": [
+    "Sanity gate only; 100-query validation is not a formal test score.",
+    "Formal test and 10%-50% evaluation are not started. Do not tune on the test set."
+  ]
+}

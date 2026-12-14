@@ -1,0 +1,72 @@
+[
+  {
+    "model": "codebert",
+    "device": "cuda",
+    "precision": "float32",
+    "gpu_name": "NVIDIA GeForce RTX 4090 D",
+    "threads": 8,
+    "batch_size": 32,
+    "max_length": 128,
+    "removal_ratio": 0,
+    "queries": 100,
+    "candidates_per_query": 100,
+    "pairs": 10000,
+    "checkpoint": "/root/autodl-tmp/code-search-clean-v1/outputs/clean_v1/full/codebert/best_model.pt",
+    "pool_sha256": "19024411f4912190792e9890d036d8a9b6e072654431e33481af9736d69f17bd",
+    "metrics": {
+      "mrr": 0.9465507246376812,
+      "recall@1": 0.92,
+      "recall@5": 0.98,
+      "recall@10": 0.98
+    },
+    "tie_rule": "score descending, then code ID ascending",
+    "correct_score_ties": 0,
+    "timing": {
+      "load_seconds": 0.7243476714938879,
+      "preprocessing_seconds": 0.26975824125111103,
+      "warmup_seconds": 0.2106567658483982,
+      "forward_seconds": 6.751452941447496,
+      "scoring_seconds": 7.622317159548402,
+      "ranking_seconds": 0.004322463646531105,
+      "scoring_pairs_per_second": 1311.937012155562,
+      "scoring_seconds_per_query": 0.07622317159548402,
+      "total_seconds": 8.835406055673957
+    },
+    "scope": "Small validation development evaluation; not official test results."
+  },
+  {
+    "model": "codet5",
+    "device": "cuda",
+    "precision": "float32",
+    "gpu_name": "NVIDIA GeForce RTX 4090 D",
+    "threads": 8,
+    "batch_size": 32,
+    "max_length": 128,
+    "removal_ratio": 0,
+    "queries": 100,
+    "candidates_per_query": 100,
+    "pairs": 10000,
+    "checkpoint": "/root/autodl-tmp/code-search-clean-v1/outputs/clean_v1/full/codet5/best_model.pt",
+    "pool_sha256": "19024411f4912190792e9890d036d8a9b6e072654431e33481af9736d69f17bd",
+    "metrics": {
+      "mrr": 0.955899766899767,
+      "recall@1": 0.94,
+      "recall@5": 0.98,
+      "recall@10": 0.98
+    },
+    "tie_rule": "score descending, then code ID ascending",
+    "correct_score_ties": 0,
+    "timing": {
+      "load_seconds": 0.4604457728564739,
+      "preprocessing_seconds": 0.26029457710683346,
+      "warmup_seconds": 0.08686705678701401,
+      "forward_seconds": 7.768366111442447,
+      "scoring_seconds": 8.611051490530372,
+      "ranking_seconds": 0.005740981549024582,
+      "scoring_pairs_per_second": 1161.2983630392948,
+      "scoring_seconds_per_query": 0.08611051490530372,
+      "total_seconds": 9.427955977618694
+    },
+    "scope": "Small validation development evaluation; not official test results."
+  }
+]
